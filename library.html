@@ -24,12 +24,21 @@
 
     <div id="header-placeholder"></div>
 
-    <main class="container">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
             <h2>നവയുഗ ഗ്രാമീണ വായനശാല</h2>
             <p style="background: #0f5132; color: white; padding: 6px 15px; border-radius: 20px; font-size: 14px;">
                 <i class="fa-solid fa-book"></i> തത്സമയ പുസ്തക വിവരങ്ങൾ
             </p>
+        </div>
+
+        <!-- 🔍 ADDED: SEARCH, SORT & PAGINATION CONTROLS -->
+        <div class="filter-bar" style="display: flex; gap: 15px; margin-bottom: 25px; flex-wrap: wrap; background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid #dee2e6;">
+            <input type="text" id="book-search-input" placeholder="പുസ്തകം അല്ലെങ്കിൽ എഴുത്തുകാരൻ തിരയുക..." style="flex: 1; min-width: 200px; padding: 8px 12px; border: 1px solid #ced4da; border-radius: 4px;">
+            
+            <select id="book-sort-select" style="padding: 8px 12px; border: 1px solid #ced4da; border-radius: 4px; background: white;">
+                <option value="newest">പുതിയത് - പഴയത്</option>
+                <option value="az">അക്ഷരമാലാക്രമം</option>
+            </select>
         </div>
 
         <div class="book-list" id="live-book-list">
@@ -38,6 +47,10 @@
                 <p>പുസ്തകങ്ങൾ ശേഖരിക്കുന്നു. ദയവായി കാത്തിരിക്കൂ...</p>
             </div>
         </div>
+
+        <!-- 🔢 ADDED: PAGINATION CONTAINER -->
+        <div id="library-pagination" style="display: flex; justify-content: center; gap: 8px; margin-top: 30px; flex-wrap: wrap;"></div>
+
     </main>
 
     <footer>

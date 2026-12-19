@@ -1,436 +1,280 @@
-/* ==========================================
-   1. ജനറൽ ലേഔട്ട് സെറ്റിങ്സ് (General Setup)
-   ========================================== */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+/* ==========================================================
+   നവയുഗ ക്ലബ് - Festival Night theme
+   ഡാർക്ക് (ഡിഫോൾട്ട്) + ലൈറ്റ് മോഡ്. നിറങ്ങൾ ഇവിടെ മാറ്റിയാൽ സൈറ്റ് മുഴുവൻ മാറും.
+   ========================================================== */
+:root {
+  --night: #08120e;
+  --panel: #101d17;
+  --panel2: #172a21;
+  --line: rgba(255, 255, 255, .09);
+  --text: #eef5ef;
+  --muted: #9db2a5;
+  --leaf: #3ddc97;
+  --leaf-d: #1fa86e;
+  --gold: #ffc247;
+  --on-accent: #06150d;
+  --aura1: rgba(61, 220, 151, .14);
+  --aura2: rgba(255, 194, 71, .09);
+  --glow: 0 10px 34px -10px rgba(61, 220, 151, .55);
+}
+[data-theme="light"] {
+  --night: #eef5ef;
+  --panel: #ffffff;
+  --panel2: #e1eee5;
+  --line: rgba(8, 40, 25, .13);
+  --text: #0d2218;
+  --muted: #4b6858;
+  --leaf: #12875a;
+  --leaf-d: #0b6a45;
+  --gold: #9a6100;
+  --on-accent: #ffffff;
+  --aura1: rgba(18, 135, 90, .10);
+  --aura2: rgba(255, 194, 71, .14);
+  --glow: 0 10px 28px -12px rgba(18, 135, 90, .5);
 }
 
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
-    background-color: #f4f7f6;
-    color: #333;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+  font-family: 'Anek Malayalam', 'Noto Sans Malayalam', system-ui, sans-serif;
+  background: var(--night);
+  color: var(--text);
+  line-height: 1.75;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: background .3s, color .3s;
 }
-
-.container {
-    width: 90%;
-    max-width: 1100px;
-    margin: 30px auto;
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 12% -8%, var(--aura1), transparent 70%),
+    radial-gradient(50% 40% at 95% 8%, var(--aura2), transparent 70%);
 }
+button, input, textarea, select { font: inherit; }
+a { color: var(--leaf); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
 
-/* ==========================================
-   2. മോഡേൺ ഹെഡർ & മെനു (Modern Header Setup)
-   ========================================== */
-header {
-    background-color: #0f5132;
-    color: white;
-    padding: 12px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-}
-
-header .logo {
-    font-size: 22px;
-    font-weight: bold;
-    letter-spacing: 0.5px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-/* ഡെസ്ക്ടോപ്പ് മെനു ലിങ്കുകൾ */
-nav {
-    display: flex;
-    align-items: center;
-}
-
-nav a {
-    color: #cbd5e1;
-    text-decoration: none;
-    margin: 0 12px;
-    font-size: 15px;
-    font-weight: 500;
-    transition: color 0.3s, border-color 0.3s;
-}
-
-nav a:hover, nav a.active {
-    color: #ffffff;
-    border-bottom: 2px solid #fff;
-    padding-bottom: 4px;
-}
-
-/* 🔐 ഓട്ടോമേഷൻ സോൺ (User Profile & Login Zone) */
-.header-auth-zone {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.user-profile {
-    background: #198754;
-    padding: 6px 14px;
-    border-radius: 5px;
-    font-size: 14px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 500;
-}
-
-/* ഹാംബർഗർ ഐക്കൺ (മൊബൈലിൽ മാത്രം വരുന്നത്) */
-.menu-toggle {
-    display: none;
-    font-size: 22px;
-    color: white;
-    cursor: pointer;
-}
-
-/* ==========================================
-   3. ഹോം പേജ് ഹീറോ സ്ലൈഡർ (Hero Slider)
-   ========================================== */
-.hero-slider {
-    width: 100%;
-    height: 360px;
-    position: relative;
-    overflow: hidden;
-}
-
-.slide {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: opacity 1s ease-in-out;
-}
-
-.slide h2 {
-    color: white;
-    background: rgba(0, 0, 0, 0.6);
-    padding: 15px 30px;
-    border-radius: 8px;
-    font-size: 28px;
-    text-align: center;
-}
-
-.active-slide {
-    opacity: 1;
-    position: relative;
-}
-
-/* ==========================================
-   4. കോമൺ ബട്ടണുകൾ (Buttons)
-   ========================================== */
-.btn {
-    background-color: #198754;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
-    text-decoration: none;
-    display: inline-block;
-    transition: background 0.2s;
-}
-
-.btn:hover {
-    background-color: #146c43;
-}
-
-.block-btn {
-    width: 100%;
-    padding: 12px;
-    text-align: center;
-}
-
-/* ==========================================
-   5. ഉള്ളടക്ക പേജുകൾ (Content Layouts)
-   ========================================== */
-/* ക്ലബ് വിവരണം */
-.club-intro {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-}
-
-.club-intro img {
-    width: 100%;
-    border-radius: 6px;
-    object-fit: cover;
-}
-
-/* ഹൊറിസോണ്ടൽ സ്ക്രോളിങ് കാരുസൽ */
-.scroll-carousel {
-    display: flex;
-    gap: 20px;
-    overflow-x: auto;
-    padding: 15px 5px;
-    scroll-behavior: smooth;
-}
-
-.scroll-carousel::-webkit-scrollbar {
-    height: 8px;
-}
-
-.scroll-carousel::-webkit-scrollbar-thumb {
-    background: #ccc;
-    border-radius: 4px;
-}
-
-.carousel-item {
-    min-width: 220px;
-    background: white;
-    padding: 10px;
-    border-radius: 6px;
-    text-align: center;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-}
-
-.carousel-item img {
-    width: 100%;
-    height: 300px;
-    object-fit: cover;
-    border-radius: 4px;
-    margin-bottom: 8px;
-}
-
-/* ഗ്രിഡ് ലേഔട്ടുകൾ */
-.notice-grid, .gallery-grid, .board-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-    margin-top: 15px;
-}
-
-.notice-card {
-    background: #fff3cd;
-    border-left: 5px solid #ffc107;
-    padding: 20px;
-    border-radius: 4px;
-}
-
-.notice-card h4 { margin-bottom: 10px; color: #664d03; }
-
-/* ലൈബ്രറി കാർഡുകൾ */
-.book-card {
-    background: white;
-    padding: 20px;
-    margin-bottom: 15px;
-    border-radius: 6px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-}
-
-.b-title { color: #0f5132; margin-bottom: 5px;}
-.b-author { font-style: italic; color: #555; margin-bottom: 5px;}
-.star-rating { margin-bottom: 10px; }
-.star { font-size: 22px; color: #ccc; cursor: pointer; }
-.star.selected { color: #ffc107; }
-
-/* வோட்டிങ് ലേഔട്ട് */
-.vote-options-wrapper { margin: 20px 0; text-align: left; }
-.vote-opt {
-    display: block;
-    background: white;
-    padding: 12px;
-    margin-bottom: 10px;
-    border-radius: 6px;
-    cursor: pointer;
-    border: 1px solid #ddd;
-}
-.vote-opt input { margin-right: 10px; }
-.progress-block { text-align: left; margin: 15px 0; }
-.bar-container { background: #e9ecef; border-radius: 4px; height: 20px; width: 100%; margin-top: 5px; }
-.bar { background: #198754; height: 100%; border-radius: 4px; transition: width 0.5s ease-in-out; }
-
-/* ഫോമുകൾ */
-.form-container {
-    background: white;
-    padding: 30px;
-    border-radius: 8px;
-    max-width: 600px;
-    margin: 30px auto;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-}
-
-.form-group { margin-bottom: 15px; }
-.form-group label { display: block; margin-bottom: 6px; font-weight: 500; }
-.form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
-
-/* ഗാലറി ഇൻഫോ */
-.gallery-info { padding: 12px; }
-.g-user { font-size: 12px; color: #777; display: block; margin-top: 5px;}
-
-/* പരിപാടികൾ */
-.event-row { background: white; display: flex; margin-bottom: 15px; border-radius: 6px; overflow: hidden; }
-.event-date {
-    background: #0f5132; color: white; padding: 20px; text-align: center;
-    min-width: 100px; display: flex; flex-direction: column; justify-content: center;
-}
-.event-details { padding: 20px; }
-
-/* കമ്മിറ്റി അംഗങ്ങൾ */
-.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 25px 0; }
-.address-box { background: #e2e3e5; padding: 20px; border-radius: 6px;}
-.member-card { background: white; text-align: center; padding: 15px; border-radius: 6px;}
-.member-card img { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; margin-bottom: 10px;}
-
-/* ഫൂട്ടർ */
-footer {
-    background-color: #212529;
-    color: #a8aeb4;
-    padding: 20px 0;
-    text-align: center;
-    margin-top: auto;
-}
-
-.social-links a { color: #3b5998; margin: 0 10px; font-size: 20px; transition: opacity 0.2s; }
-.social-links a:hover { opacity: 0.7; }
+.container { width: min(1120px, 92%); margin: 56px auto; }
+.container h2, .container h3 { font-weight: 800; line-height: 1.4; }
+.container > h2 { font-size: clamp(26px, 4vw, 38px); margin-bottom: 22px; }
+.children-highlights > h3, .notices-section > h3 { font-size: clamp(21px, 3vw, 29px); margin-bottom: 18px; }
 .hidden { display: none; }
 .text-center { text-align: center; }
 
-/* ഡെസ്ക്ടോപ്പ് വ്യൂവിൽ മെനുവിന്റെ ഉള്ളിലെ ലോഗൗട്ട് ലിങ്ക് പൂർണ്ണമായി മറയ്ക്കുന്നു */
-.nav-logout {
-    display: none;
+/* ---------- ഹെഡർ ---------- */
+header {
+  position: sticky; top: 0; z-index: 1000;
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  padding: 10px 5%;
+  background: color-mix(in srgb, var(--night) 80%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
 }
-
-/* ==========================================
-   6. മൊബൈൽ റെസ്പോൺസീവ് (Mobile Responsive Settings)
-   ========================================== */
-@media (max-width: 768px) {
-    header {
-        position: relative;
-        padding: 12px 5%;
-        display: flex;
-        justify-content: space-between;
-    }
-
-    header .logo {
-        font-size: 18px; /* ചെറിയ സ്ക്രീനുകളിൽ ലോഗോ ചെറുതാകുന്നു */
-    }
-
-    /* മൊബൈൽ ഹാംബർഗർ ബട്ടൺ ഏറ്റവും വലതുവശത്തേക്ക് നീക്കുന്നു */
-    .menu-toggle {
-        display: block;
-        order: 3; 
-        margin-left: 10px;
-    }
-
-    /* ലോഗിൻ/ലോഗൗട്ട് സോൺ മൊബൈലിൽ മനോഹരമായി അലൈൻ ചെയ്യുന്നു */
-    .header-auth-zone {
-        order: 2;
-        font-size: 13px;
-    }
-
-    .user-profile {
-        padding: 4px 8px;
-        font-size: 13px;
-    }
-
-    .header-auth-zone button {
-        padding: 4px 8px !important;
-        font-size: 12px !important;
-    }
-
-    /* മൊബൈൽ സ്ലൈഡ് ഡൗൺ നാവിഗേഷൻ മെനു */
-    nav {
-        display: none;
-        flex-direction: column;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background-color: #0f5132;
-        padding: 10px 0;
-        box-shadow: 0 8px 12px rgba(0,0,0,0.15);
-        border-top: 1px solid rgba(255,255,255,0.1);
-        order: 4;
-    }
-
-    nav.show-menu {
-        display: flex;
-    }
-
-    nav a {
-        margin: 8px 0;
-        padding: 10px 0;
-        width: 100%;
-        text-align: center;
-        font-size: 16px;
-    }
-
-    nav a:hover, nav a.active {
-        border-bottom: none;
-        background-color: #146c43;
-    }
-
-    .club-intro, .about-grid {
-        grid-template-columns: 1fr;
-    }
-
-    /* മൊബൈലിൽ മെനുവിന് ഉള്ളിലെ ലോഗൗട്ട് ലിങ്ക് ഭംഗിയായി കാണിക്കുന്നു */
-    .nav-logout {
-        display: block !important;
-        border-top: 1px dashed rgba(255,255,255,0.2) !important;
-        margin-top: 10px !important;
-        padding-top: 15px !important;
-    }
-
-    /* മൊബൈലിൽ പേരിന് വലതുവശത്തുള്ള റെഡ് ലോഗൗട്ട് ബട്ടൺ മറയ്ക്കുന്നു */
-    .header-logout {
-        display: none !important;
-    }
-
-    
+header .logo { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+header .logo a { color: var(--text) !important; text-decoration: none; }
+header .logo img { box-shadow: 0 0 0 2px var(--gold), 0 0 18px rgba(255, 194, 71, .45); }
+nav { display: flex; align-items: center; gap: 4px; }
+nav a {
+  color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 600;
+  padding: 6px 14px; border-radius: 999px; transition: background .2s, color .2s;
 }
-
-/*footer app download section*/
-.app-downloads {
-    margin-top: 10px;
+nav a:hover { background: var(--panel2); color: var(--text); }
+nav a.active { background: var(--leaf); color: var(--on-accent); box-shadow: var(--glow); }
+.header-auth-zone { display: flex; align-items: center; gap: 10px; }
+.user-profile {
+  background: var(--gold) !important; color: #1b1300 !important;
+  border-radius: 999px !important; font-weight: 700; font-size: 14px;
+  display: flex; align-items: center; gap: 8px; padding: 6px 14px !important;
 }
-
-.store-links {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin-top: 5px;
+.user-profile a, .user-profile span, .user-profile i { color: #1b1300 !important; }
+.header-logout { border-radius: 999px !important; }
+.theme-toggle {
+  width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+  background: var(--panel2); color: var(--gold); border: 1px solid var(--line); font-size: 16px;
+  transition: transform .3s;
 }
+.theme-toggle:hover { transform: rotate(25deg); }
+.menu-toggle { display: none; font-size: 22px; color: var(--text); cursor: pointer; }
+.nav-logout { display: none; }
 
+/* ---------- ഹീറോ ---------- */
+.hero-slider {
+  position: relative; width: 100%; height: clamp(480px, 84vh, 700px);
+  overflow: hidden; background: #000; isolation: isolate;
+}
+.slide {
+  position: absolute; inset: 0; width: auto; height: auto;
+  background-size: cover; background-position: center;
+  display: flex; align-items: flex-end; justify-content: flex-start;
+  padding: 0 7% 150px; opacity: 0; transition: opacity 1.2s ease;
+}
+.slide::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(8, 18, 14, .6) 0%, rgba(8, 18, 14, .1) 38%, rgba(8, 18, 14, .92) 100%);
+}
+.slide.active-slide { position: absolute; opacity: 1; animation: drift 10s ease-out both; }
+.slide h2 {
+  position: relative; z-index: 2; background: none; padding: 0; border-radius: 0;
+  color: #fff; text-align: left; max-width: 15em; font-weight: 800; line-height: 1.4;
+  font-size: clamp(28px, 5.2vw, 58px); text-shadow: 0 2px 26px rgba(0, 0, 0, .55);
+}
+.hero-actions {
+  position: absolute; z-index: 4; left: 7%; bottom: 48px;
+  display: flex; gap: 12px; flex-wrap: wrap;
+}
+.btn-ghost { background: rgba(255, 255, 255, .14) !important; color: #fff !important; border: 1px solid rgba(255, 255, 255, .45) !important; box-shadow: none !important; }
+.btn-ghost:hover { background: rgba(255, 255, 255, .26) !important; }
+
+/* ഉത്സവ ദീപാലങ്കാരം (ഇത് മാത്രമാണ് സൈറ്റിലെ പ്രധാന ആനിമേഷൻ) */
+.lights { position: absolute; inset: 0 0 auto 0; height: 64px; z-index: 3; pointer-events: none; }
+.lights svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bulb {
+  position: absolute; width: 12px; height: 17px;
+  border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%;
+  background: var(--c); box-shadow: 0 0 14px 4px var(--c);
+  animation: twinkle 2.6s ease-in-out infinite; animation-delay: var(--d);
+}
+@keyframes twinkle { 0%, 100% { opacity: .45; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.08); } }
+@keyframes drift { from { transform: scale(1); } to { transform: scale(1.07); } }
+
+/* ---------- ബട്ടൺ ---------- */
+.btn {
+  display: inline-block; background: var(--leaf); color: var(--on-accent);
+  padding: 11px 24px; border: none; border-radius: 999px; cursor: pointer;
+  font-weight: 700; text-decoration: none; box-shadow: var(--glow);
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.btn:hover { transform: translateY(-2px); background: var(--leaf-d); color: #fff; }
+.btn:active { transform: translateY(0) scale(.97); }
+.btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+.block-btn { width: 100%; padding: 12px; text-align: center; }
+
+/* ---------- ഹോം ഉള്ളടക്കം ---------- */
+.club-intro {
+  display: grid; grid-template-columns: 1.05fr 1fr; gap: 36px; align-items: center;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 28px; padding: 22px;
+}
+.club-intro img { width: 100%; min-height: 260px; max-height: 380px; object-fit: cover; border-radius: 20px; }
+.intro-text h3 { font-size: clamp(22px, 3vw, 30px); margin-bottom: 10px; }
+.intro-text p { color: var(--muted); margin-bottom: 20px; }
+
+.scroll-carousel {
+  display: flex; gap: 18px; overflow-x: auto; padding: 10px 4px 18px;
+  scroll-snap-type: x proximity; scroll-behavior: smooth;
+}
+.scroll-carousel::-webkit-scrollbar { height: 8px; }
+.scroll-carousel::-webkit-scrollbar-thumb { background: var(--leaf); border-radius: 8px; }
+.carousel-item {
+  min-width: 230px; scroll-snap-align: start; text-align: center;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 10px;
+}
+.carousel-item img { width: 100%; height: 300px; object-fit: cover; border-radius: 14px; margin-bottom: 8px; }
+
+.notice-grid, .gallery-grid, .board-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 12px;
+}
+.notice-card {
+  background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--gold);
+  padding: 20px; border-radius: 6px 18px 18px 6px;
+}
+.notice-card h4 { margin-bottom: 8px; color: var(--gold); font-size: 18px; }
+.notice-card p { color: var(--muted); }
+
+/* ---------- ലൈബ്രറി, വോട്ട്, ഫോം ---------- */
+.book-card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+  padding: 20px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+}
+.star { font-size: 22px; color: var(--panel2); }
+.star.selected { color: var(--gold); }
+.filter-bar { background: var(--panel) !important; border-color: var(--line) !important; }
+.filter-bar input, .filter-bar select { background: var(--panel2) !important; color: var(--text) !important; border-color: var(--line) !important; }
+
+.vote-options-wrapper { margin: 20px 0; text-align: left; }
+.vote-opt { display: block; background: var(--panel2); padding: 13px 16px; margin-bottom: 10px; border-radius: 14px; cursor: pointer; border: 1px solid var(--line); }
+.vote-opt:hover { border-color: var(--leaf); }
+.vote-opt input { margin-right: 10px; accent-color: var(--leaf); }
+.progress-block { text-align: left; margin: 15px 0; }
+.bar-container { background: var(--panel2) !important; border-radius: 10px; height: 18px; width: 100%; margin-top: 5px; overflow: hidden; }
+.bar { background: linear-gradient(90deg, var(--leaf), var(--gold)) !important; height: 100%; border-radius: 10px; transition: width .8s ease; }
+
+.form-container {
+  background: var(--panel); border: 1px solid var(--line); padding: 30px; border-radius: 24px;
+  max-width: 600px; margin: 30px auto;
+}
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; margin-bottom: 6px; font-weight: 600; color: var(--text) !important; }
+.form-group input, .form-group textarea {
+  width: 100%; padding: 11px 14px; background: var(--panel2) !important; color: var(--text) !important;
+  border: 1px solid var(--line); border-radius: 12px;
+}
+.form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--leaf); box-shadow: 0 0 0 3px rgba(61, 220, 151, .22); }
+
+/* ---------- പരിപാടി, ഞങ്ങളെക്കുറിച്ച് ---------- */
+.event-row { background: var(--panel) !important; border: 1px solid var(--line); border-radius: 18px !important; box-shadow: none !important; display: flex; overflow: hidden; margin-bottom: 14px; }
+.event-details h3 { color: var(--leaf) !important; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 25px 0; }
+.address-box { background: var(--panel); border: 1px solid var(--line); padding: 22px; border-radius: 20px; }
+.member-card { background: var(--panel); border: 1px solid var(--line); text-align: center; padding: 16px; border-radius: 20px; }
+.member-card img { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; margin-bottom: 10px; box-shadow: 0 0 0 3px var(--gold); }
+.gallery-info { padding: 12px; }
+
+/* ലോഗിൻ ചെയ്യാത്ത/ പുതുക്കിയിട്ടില്ലാത്ത പേജുകൾക്കുള്ള പൊരുത്തം (അടുത്ത ഘട്ടത്തിൽ ഇവ മാറ്റും) */
+.gallery-card, .booking-container, .profile-card, .posts-card, .post-item, .upload-box { background: var(--panel) !important; color: var(--text) !important; border: 1px solid var(--line) !important; }
+.card-details h4, .b-title, .booking-container h2, .profile-card h2, .posts-card h2 { color: var(--leaf) !important; }
+.b-author, .card-details p, .b-desc { color: var(--muted) !important; }
+body { --x: 0; }
+.profile-container { color: var(--text); }
+.about-hero p, main p { color: inherit; }
+.upload-box p { color: var(--muted) !important; }
+.back-link { color: var(--leaf) !important; }
+
+/* ---------- ഫൂട്ടർ ---------- */
+footer {
+  margin-top: auto; padding: 36px 5% 28px; text-align: center;
+  background: var(--panel); border-top: 1px solid var(--line); color: var(--muted);
+}
+footer strong { color: var(--text); }
+.social-links { margin: 14px 0 4px; }
+.social-links a { color: var(--muted); margin: 0 10px; font-size: 22px; transition: color .2s; }
+.social-links a:hover { color: var(--gold); }
+.app-downloads { margin-top: 14px; }
+.store-links { display: flex; justify-content: center; gap: 14px; margin-top: 8px; }
 .app-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background-color: #ffffff;
-    color: #333;
-    padding: 8px 15px;
-    text-decoration: none;
-    border-radius: 5px;
-    font-weight: bold;
-    font-size: 0.85em;
-    border: 1px solid #ccc;
-    transition: 0.3s;
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px;
+  background: var(--gold); color: #1b1300; font-weight: 700; text-decoration: none; transition: transform .2s;
+}
+.app-btn:hover { transform: translateY(-2px); }
+
+/* ---------- ആദ്യ കാഴ്ചയിൽ വരുന്ന ഭാഗങ്ങൾ മൃദുവായി തെളിയാൻ ---------- */
+html.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+html.js .reveal.in { opacity: 1; transform: none; }
+
+/* ---------- മൊബൈൽ ---------- */
+@media (max-width: 768px) {
+  header { position: relative; }
+  header .logo { font-size: 17px; }
+  .menu-toggle { display: block; order: 3; }
+  .header-auth-zone { order: 2; margin-left: auto; }
+  .header-logout { display: none !important; }
+  nav {
+    display: none; flex-direction: column; align-items: stretch; gap: 2px;
+    position: absolute; top: 100%; left: 0; width: 100%; order: 4; padding: 10px 5% 16px;
+    background: var(--night); border-bottom: 1px solid var(--line); box-shadow: 0 16px 24px rgba(0, 0, 0, .25);
+  }
+  nav.show-menu { display: flex; }
+  nav a { text-align: center; padding: 12px 0; font-size: 16px; }
+  .nav-logout { display: block !important; margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 14px !important; }
+  .club-intro, .about-grid { grid-template-columns: 1fr; }
+  .slide { padding-bottom: 170px; }
+  .book-card { flex-direction: column; align-items: flex-start; }
 }
 
-.app-btn:hover {
-    background-color: #f0f0f0;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  html.js .reveal { opacity: 1; transform: none; }
 }

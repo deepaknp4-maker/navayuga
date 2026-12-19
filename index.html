@@ -1,26 +1,31 @@
 <!DOCTYPE html>
 <html lang="ml">
 <head>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-94LGFR5KLX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-94LGFR5KLX');
+    </script>
+    <!-- തീം പേജ് തെളിയുന്നതിന് മുമ്പ് തന്നെ സെറ്റ് ചെയ്യുന്നു (മിന്നൽ ഒഴിവാക്കാൻ) -->
+    <script>
+      document.documentElement.classList.add('js');
+      try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; }
+      catch (e) { document.documentElement.dataset.theme = 'dark'; }
+    </script>
 
-    <!-- Google tag (gtag.js) ഗൂഗിൾ അനലിറ്റിക്സ് (Google Analytics) നിങ്ങളുടെ വെബ്സൈറ്റുമായി ബന്ധിപ്പിക്കുന്നത്-->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-94LGFR5KLX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-94LGFR5KLX');
-</script>
-    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08120e">
     <title>നവയുഗ ക്ലബ് - ഹോം</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
     <link rel="manifest" href="/manifest.json">
-
-
 </head>
 <body>
 
@@ -28,6 +33,8 @@
 
     <main>
         <div class="hero-slider">
+            <div class="lights" aria-hidden="true"></div>
+
             <div class="slide active-slide" style="background-image: url('https://lh3.googleusercontent.com/d/16G23HO1IvflYpV3sxdEwb7IEaYBA5BZH');">
                 <h2>നവയുഗ ആർട്സ് & സ്പോർട്സ് ക്ലബ്ബിലേക്ക് സ്വാഗതം</h2>
             </div>
@@ -37,10 +44,15 @@
             <div class="slide" style="background-image: url('https://lh3.googleusercontent.com/d/1k_lTMhh8e98L1-8DLxeCjCXT52vO_yy8');">
                 <h2>വളർന്നു വരുന്ന തലമുറയ്ക്കായി ഒരു വായനശാല</h2>
             </div>
+
+            <div class="hero-actions">
+                <a href="events.html" class="btn">പരിപാടികൾ കാണാം</a>
+                <a href="library.html" class="btn btn-ghost">വായനശാല</a>
+            </div>
         </div>
 
-        <div class="container club-intro">
-            <img src="club.png" alt="Club Building">
+        <div class="container club-intro reveal">
+            <img src="club.png" alt="ക്ലബ്ബ് കെട്ടിടം">
             <div class="intro-text">
                 <h3>നമ്മുടെ ക്ലബ്ബിനെക്കുറിച്ച്</h3>
                 <p>കലാ-കായിക സാംസ്കാരിക രംഗങ്ങളിൽ ഗ്രാമത്തിന്റെ തനിമ നിലനിർത്തിക്കൊണ്ട് പതിറ്റാണ്ടുകളായി പ്രവർത്തിക്കുന്ന കൂട്ടായ്മയാണ് നവയുഗ ക്ലബ്. വായനശാലയും വിവിധ ജീവകാരുണ്യ പ്രവർത്തനങ്ങളും ഇതിന്റെ കീഴിൽ നടക്കുന്നു...</p>
@@ -48,19 +60,19 @@
             </div>
         </div>
 
-        <div class="container children-highlights">
+        <div class="container children-highlights reveal">
             <h3>🏆 കുട്ടികളുടെ കലാ-കായിക രംഗങ്ങളിൽ സമ്മാനം ലഭിച്ചവർ 🎨</h3>
             <div class="scroll-carousel" id="live-achievements-list">
-                <p style="text-align: center; padding: 20px; color: #888; width: 100%;">
+                <p style="text-align: center; padding: 20px; color: var(--muted); width: 100%;">
                     <i class="fa-solid fa-spinner fa-spin"></i> പുതിയ നേട്ടങ്ങൾ ലോഡ് ചെയ്യുന്നു...
                 </p>
             </div>
         </div>
 
-        <div class="container notices-section">
+        <div class="container notices-section reveal">
             <h3>📢 പുതിയ അറിയിപ്പുകൾ</h3>
             <div class="notice-grid" id="live-notices-list">
-                <p style="text-align: center; padding: 20px; color: #888; width: 100%;">
+                <p style="text-align: center; padding: 20px; color: var(--muted); width: 100%;">
                     <i class="fa-solid fa-spinner fa-spin"></i> പുതിയ അറിയിപ്പുകൾ പരിശോധിക്കുന്നു...
                 </p>
             </div>
@@ -68,43 +80,33 @@
     </main>
 
     <footer>
-    <div class="footer-content">
-        <p>© 2026 നവയുഗ ക്ലബ്. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.</p>
-        <p>Designed and developed by <strong>Deepak NP</strong></p>
-        
-        <div class="social-links">
-            <a href="#"><i class="fa-brands fa-facebook"></i></a>
-            <a href="#"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#"><i class="fa-brands fa-youtube"></i></a>
-        </div>
+        <div class="footer-content">
+            <p>© 2026 നവയുഗ ക്ലബ്. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.</p>
+            <p>Designed and developed by <strong>Deepak NP</strong></p>
 
-        <div class="app-downloads">
-            <p style="margin-top: 15px; font-size: 0.9em;">മൊബൈൽ ആപ്പ് ഡൗൺലോഡ് ചെയ്യൂ:</p>
-            <div class="store-links">
-                <a href="path/to/your-app.apk" class="app-btn" download>
-                    <i class="fa-brands fa-android"></i> Android
-                </a>
-                <a href="https://apps.apple.com/your-app-link" class="app-btn" target="_blank">
-                    <i class="fa-brands fa-apple"></i> iOS
-                </a>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+
+            <div class="app-downloads">
+                <p style="font-size: 0.9em;">ഫോണിൽ ആപ്പ് ആയി ഉപയോഗിക്കാം:</p>
+                <div class="store-links">
+                    <a href="#" class="app-btn" id="installBtn"><i class="fa-solid fa-mobile-screen"></i> ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക</a>
+                </div>
             </div>
         </div>
-    </div>
-</footer>
+    </footer>
 
     <script src="app.js"></script>
-<script>
-  window.addEventListener('load', () => {
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/service-worker.js')
-        .then((reg) => {
-          console.log('Service Worker registered successfully!', reg);
-        })
-        .catch((err) => {
-          console.log('Service Worker registration failed:', err);
-        });
-    }
-  });
-</script>
+    <script src="ui.js"></script>
+    <script>
+      window.addEventListener('load', () => {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.register('/service-worker.js').catch((err) => console.log('Service Worker failed:', err));
+        }
+      });
+    </script>
 </body>
 </html>

@@ -8,6 +8,9 @@ const DRIVE_LOGO = "https://lh3.googleusercontent.com/d/1IUNqvKYZDq_YjKi_jSJtFwp
 // 🌐 നിങ്ങളുടെ ലൈവ് ഗൂഗിൾ വെബ് ആപ്പ് ലിങ്ക്
 const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycby96lV6JOLU7vFekEkYTIp33OjiEJQW6am4crpEWyF1nZPCuoryKMv9-Fb7qliS7Ovmqg/exec';
 
+// HTML-ൽ ചേർക്കുന്നതിന് മുമ്പ് ടെക്സ്റ്റ് സുരക്ഷിതമാക്കുന്നു (മറ്റുള്ളവർ എഴുതിയ ടെക്സ്റ്റിലൂടെ കോഡ് കയറാതിരിക്കാൻ)
+const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
 // ==========================================
 // 2. ഗ്ലോബൽ മെനു ഇൻജക്ഷൻ സിസ്റ്റം (DYNAMIC HEADER)
 // ==========================================
@@ -15,62 +18,37 @@ function loadGlobalMenu() {
     const headerPlace = document.getElementById('header-placeholder');
     if (!headerPlace) return;
 
-    let currentFile = window.location.pathname.split("/").pop();
-    if (currentFile === "" || !currentFile) {
-        currentFile = "index.html";
-    }
+    const currentFile = window.location.pathname.split("/").pop() || "index.html";
+    const user = localStorage.getItem('loggedInUser');
+    const links = [
+        ['index.html', 'ഹോം', ['index.html']],
+        ['library.html', 'ലൈബ്രറി', ['library.html', 'booking.html']],
+        ['gallery.html', 'ഗാലറി', ['gallery.html']],
+        ['events.html', 'പരിപാടികൾ', ['events.html']],
+        ['post.html', 'പോസ്റ്റ്', ['post.html', 'comment.html']],
+        ['vote.html', 'വോട്ട്', ['vote.html']],
+        ['about.html', 'ഞങ്ങളെക്കുറിച്ച്', ['about.html']]
+    ];
+    const navHTML = links.map(([href, label, files]) =>
+        `<a href="${href}" class="${files.includes(currentFile) ? 'active' : ''}">${label}</a>`).join('');
 
-    const loggedInUser = localStorage.getItem('loggedInUser');
-
-    let authHTML = '';
-    let mobileLogoutHTML = '';
-
-    if (loggedInUser) {
-        authHTML = `
-            <div style="display: flex; align-items: center; gap: 10px;">
-                <div class="user-profile" style="background: #198754; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 5px;">
-                    <a href="profile.html" style="color:#ffffff; text-decoration: none;">
-                        <i class="fa-solid fa-user"></i> <span>${loggedInUser}</span>
-                    </a>
-                </div>
-                <button class="header-logout" onclick="logoutUser(event)" style="background: #dc3545; color: white; border: none; padding: 6px 12px; border-radius: 5px; cursor: pointer; font-weight: bold; display: flex; align-items: center; gap: 5px;">
-                    <i class="fa-solid fa-right-from-bracket"></i> ലോഗൗട്ട്
-                </button>
-            </div>
-        `;
-        mobileLogoutHTML = `<a href="#" class="nav-logout" onclick="logoutUser(event)" style="color: #ffcbd1; font-weight: bold;"><i class="fa-solid fa-right-from-bracket"></i> ലോഗൗട്ട്</a>`;
-    } else {
-        authHTML = `
-            <div class="user-profile" style="background: #0d6efd; cursor: pointer; padding: 6px 15px; border-radius: 5px;" onclick="window.location.href='auth.html'">
-                <i class="fa-solid fa-lock"></i> <span>ലോഗിൻ</span>
-            </div>
-        `;
-    }
+    const authHTML = user
+        ? `<a href="profile.html" class="user-profile"><i class="fa-solid fa-user"></i> <span>${esc(user)}</span></a>
+           <button class="header-logout" onclick="logoutUser(event)"><i class="fa-solid fa-right-from-bracket"></i> ലോഗൗട്ട്</button>`
+        : `<a href="auth.html" class="user-profile"><i class="fa-solid fa-lock"></i> <span>ലോഗിൻ</span></a>`;
+    const mobileLogout = user
+        ? `<a href="#" class="nav-logout" onclick="logoutUser(event)"><i class="fa-solid fa-right-from-bracket"></i> ലോഗൗട്ട്</a>` : '';
 
     headerPlace.innerHTML = `
         <header>
-            <div class="logo" style="display: flex; align-items: center; gap: 10px;">
-                <a href="index.html">
-                    <img src="${DRIVE_LOGO}" alt="Logo" style="height: 42px; width: 42px; border-radius: 50%; object-fit: cover;">
-                </a>
-                <span><a href="index.html" style="color:#ffffff; text-decoration: none;">നവയുഗ ക്ലബ്</a></span>
+            <div class="logo">
+                <a href="index.html"><img src="${DRIVE_LOGO}" alt="Logo" style="height:42px;width:42px;border-radius:50%;object-fit:cover;"></a>
+                <a href="index.html">നവയുഗ ക്ലബ്</a>
             </div>
-            <div class="menu-toggle" id="mobile-menu-btn"><i class="fa-solid fa-bars"></i></div>
-            <nav id="nav-links-box">
-                <a href="index.html" class="${currentFile === 'index.html' ? 'active' : ''}">ഹോം</a>
-                <a href="library.html" class="${currentFile === 'library.html' || currentFile === 'booking.html' ? 'active' : ''}">ലൈബ്രറി</a>
-                <a href="gallery.html" class="${currentFile === 'gallery.html' ? 'active' : ''}">ഗാലറി</a>
-                <a href="events.html" class="${currentFile === 'events.html' ? 'active' : ''}">പരിപാടികൾ</a>
-                <a href="post.html" class="${currentFile === 'post.html' ? 'active' : ''}">പോസ്റ്റ്</a>
-                <a href="vote.html" class="${currentFile === 'vote.html' ? 'active' : ''}">വോട്ട്</a>
-                <a href="about.html" class="${currentFile === 'about.html' ? 'active' : ''}">ഞങ്ങളെക്കുറിച്ച്</a>
-                ${mobileLogoutHTML}
-            </nav>
-            <div class="header-auth-zone" id="desktop-auth-box">
-                ${authHTML}
-            </div>
-        </header>
-    `;
+            <button class="menu-toggle" id="mobile-menu-btn" aria-label="മെനു"><i class="fa-solid fa-bars"></i></button>
+            <nav id="nav-links-box">${navHTML}${mobileLogout}</nav>
+            <div class="header-auth-zone" id="desktop-auth-box">${authHTML}</div>
+        </header>`;
 
     const menuBtn = document.getElementById('mobile-menu-btn');
     const linksBox = document.getElementById('nav-links-box');
@@ -166,7 +144,9 @@ function tryDriveFallback(img, urlArray) {
 function logoutUser(event) {
     if (event) event.preventDefault();
     if (confirm("നിങ്ങൾക്ക് അക്കൗണ്ടിൽ നിന്നും ലോഗൗട്ട് ചെയ്യണോ?")) {
+        const keepTheme = localStorage.getItem('theme');
         localStorage.clear();
+        if (keepTheme) localStorage.setItem('theme', keepTheme);
         alert("നിങ്ങൾ വിജയകരമായി ലോഗൗട്ട് ചെയ്തിരിക്കുന്നു.");
         window.location.href = "index.html";
     }
@@ -174,6 +154,7 @@ function logoutUser(event) {
 
 // 🔐 പേജ് സെക്യൂരിറ്റി ചെക്ക്
 function checkPageSecurity() {
+    localStorage.removeItem('loggedInPassword'); // പഴയ പതിപ്പ് സൂക്ഷിച്ചിരുന്ന പാസ്‌വേഡ് നീക്കം ചെയ്യുന്നു
     let currentFile = window.location.pathname.split("/").pop();
     if (currentFile === "booking.html" && !localStorage.getItem('loggedInUser')) {
         alert("ബുക്കിംഗ് ചെയ്യുന്നതിനായി ദയവായി ആദ്യം ലോഗിൻ ചെയ്യുക!");
@@ -266,6 +247,14 @@ function initFilterControls() {
             processAndRenderLibrary();
         });
     }
+
+    const onlyAvail = document.getElementById('book-available-only');
+    if (onlyAvail) {
+        onlyAvail.addEventListener('change', () => {
+            libraryCurrentPage = 1;
+            processAndRenderLibrary();
+        });
+    }
 }
 
 function processAndRenderLibrary() {
@@ -273,6 +262,9 @@ function processAndRenderLibrary() {
     const sortSelect = document.getElementById('book-sort-select');
 
     let processed = [...allLibraryBooks];
+
+    const onlyAvail = document.getElementById('book-available-only');
+    if (onlyAvail && onlyAvail.checked) processed = processed.filter(b => !isBookUnavailable(b));
 
     if (searchInput && searchInput.value.trim() !== "") {
         const query = searchInput.value.toLowerCase().trim();
@@ -297,95 +289,75 @@ function processAndRenderLibrary() {
     renderPaginationControls();
 }
 
+function isBookUnavailable(book) {
+    return !!(book.status && book.status.toString().trim().toLowerCase() === 'not available');
+}
+
 function renderLibrarySlice() {
-    const bookListContainer = document.getElementById('live-book-list');
-    bookListContainer.innerHTML = '';
+    const box = document.getElementById('live-book-list');
+    box.innerHTML = '';
+    const countEl = document.getElementById('book-count');
+    if (countEl) countEl.textContent = activeLibraryBooks.length + ' പുസ്തകങ്ങൾ';
 
     if (activeLibraryBooks.length === 0) {
-        bookListContainer.innerHTML = `<p style="text-align: center; padding: 20px; color:#666;">ഫലങ്ങൾ ഒന്നും കണ്ടെത്തിയില്ല!</p>`;
+        box.innerHTML = '<p class="empty">ഫലങ്ങൾ ഒന്നും കണ്ടെത്തിയില്ല!</p>';
         return;
     }
+    const start = (libraryCurrentPage - 1) * booksPerPage;
+    activeLibraryBooks.slice(start, start + booksPerPage).forEach(book => {
+        const unavailable = isBookUnavailable(book);
+        const avg = book.ratingCount > 0 ? Math.round(book.totalStars / book.ratingCount) : 0;
+        let stars = '';
+        for (let i = 1; i <= 5; i++) stars += `<span class="star ${i <= avg ? 'selected' : ''}">★</span>`;
+        const returnNote = unavailable && book.expectedReturn && book.bookedUserName
+            ? `<p class="return-note"><i class="fa-regular fa-calendar"></i> ${esc(book.expectedReturn)} ന് തിരികെ ക്ലബ്ബിൽ എത്തുമെന്ന് പ്രതീക്ഷിക്കുന്നു.</p>` : '';
+        const button = unavailable
+            ? `<button class="btn btn-booked" disabled>ബുക്ക് ചെയ്തു</button>`
+            : `<button class="btn book-now-btn">ബുക്ക് ചെയ്യുക</button>`;
 
-    const startIndex = (libraryCurrentPage - 1) * booksPerPage;
-    const endIndex = startIndex + booksPerPage;
-    const paginatedSlice = activeLibraryBooks.slice(startIndex, endIndex);
-
-    paginatedSlice.forEach(book => {
-        const isUnavailable = book.status && book.status.toString().trim().toLowerCase() === 'not available';
-        const avgRating = book.ratingCount > 0 ? Math.round(book.totalStars / book.ratingCount) : 0;
-
-        let buttonHTML = isUnavailable 
-            ? `<button class="btn booked-btn" disabled style="background-color: #6c757d; cursor: not-allowed; width: 120px;">Booked</button>`
-            : `<button class="btn book-now-btn" style="width: 120px;">ബുക്ക് ചെയ്യുക</button>`;
-
-        let starsHTML = '';
-        for (let starValue = 1; starValue <= 5; starValue++) {
-            starsHTML += `<span class="star ${starValue <= avgRating ? 'selected' : ''}">★</span>`;
-        }
-
-        const bookCard = document.createElement('div');
-        bookCard.className = 'book-card';
-        bookCard.setAttribute('data-id', book.bookId);
-        
-        const bookingDetails = isUnavailable && book.expectedReturn && book.bookedUserName
-            ? `<p style="margin:10px 0 0; color:#b02a37; font-size:13px;"> ${book.expectedReturn} ന് തിരികെ ക്ലബ്ബിൽ എത്തുമെന്ന് പ്രദീക്ഷിക്കുന്നു.`
-            : '';
-            
-        bookCard.innerHTML = `
+        const card = document.createElement('div');
+        card.className = 'book-card';
+        card.setAttribute('data-id', book.bookId);
+        card.innerHTML = `
             <div class="book-info">
-                <h3 class="b-title" style="color: #0f5132; margin-bottom: 5px;">${book.bookName}</h3>
-                <p class="b-author" style="font-style: italic; color: #555; margin-bottom: 8px;">${book.authorName}</p>
-                <p class="b-desc" style="font-size: 14px; color: #666; margin-bottom: 10px;">${book.description}</p>
-                <span class="status-tag" style="font-size: 12px; font-weight: bold; color: ${isUnavailable ? '#dc3545' : '#198754'};">
-                    <i class="fa-solid ${isUnavailable ? 'fa-circle-xmark' : 'fa-circle-check'}"></i> ${isUnavailable ? 'നിലവിൽ ലഭ്യമല്ല' : 'ലഭ്യമാണ്'}
+                <h3 class="b-title">${esc(book.bookName)}</h3>
+                <p class="b-author">${esc(book.authorName)}</p>
+                <p class="b-desc">${esc(book.description)}</p>
+                <span class="status ${unavailable ? 'no' : 'ok'}">
+                    <i class="fa-solid ${unavailable ? 'fa-circle-xmark' : 'fa-circle-check'}"></i> ${unavailable ? 'നിലവിൽ ലഭ്യമല്ല' : 'ലഭ്യമാണ്'}
                 </span>
-                ${bookingDetails}
+                ${returnNote}
             </div>
-            <div class="book-actions" style="text-align: right; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between;">
-                <div class="star-rating-block">
-                    <div class="star-rating">${starsHTML}</div>
-                    <small style="color:#888; font-size:11px;">(${book.ratingCount} റേറ്റിംഗുകൾ)</small>
+            <div class="book-actions">
+                <div>
+                    <div class="star-rating">${stars}</div>
+                    <small class="rating-count">(${esc(book.ratingCount)} റേറ്റിംഗുകൾ)</small>
                 </div>
-                ${buttonHTML}
+                ${button}
             </div>`;
-        bookListContainer.appendChild(bookCard);
+        box.appendChild(card);
     });
-
     activateBookButtons();
 }
 
 function renderPaginationControls() {
-    const paginationContainer = document.getElementById('library-pagination');
-    if (!paginationContainer) return;
-    paginationContainer.innerHTML = '';
-
-    const totalPages = Math.ceil(activeLibraryBooks.length / booksPerPage);
-    if (totalPages <= 1) return;
-
-    for (let i = 1; i <= totalPages; i++) {
-        const pageBtn = document.createElement('button');
-        pageBtn.innerText = i;
-        pageBtn.style.padding = '6px 12px';
-        pageBtn.style.border = '1px solid #198754';
-        pageBtn.style.borderRadius = '4px';
-        pageBtn.style.cursor = 'pointer';
-        
-        if (i === libraryCurrentPage) {
-            pageBtn.style.background = '#198754';
-            pageBtn.style.color = '#fff';
-        } else {
-            pageBtn.style.background = '#fff';
-            pageBtn.style.color = '#198754';
-        }
-
-        pageBtn.addEventListener('click', () => {
+    const box = document.getElementById('library-pagination');
+    if (!box) return;
+    box.innerHTML = '';
+    const total = Math.ceil(activeLibraryBooks.length / booksPerPage);
+    if (total <= 1) return;
+    for (let i = 1; i <= total; i++) {
+        const b = document.createElement('button');
+        b.className = 'page-btn' + (i === libraryCurrentPage ? ' active' : '');
+        b.textContent = i;
+        b.addEventListener('click', () => {
             libraryCurrentPage = i;
             renderLibrarySlice();
             renderPaginationControls();
-            window.scrollTo({ top: document.querySelector('.filter-bar').offsetTop - 20, behavior: 'smooth' });
+            const bar = document.querySelector('.filter-bar');
+            if (bar) window.scrollTo({ top: bar.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
         });
-
-        paginationContainer.appendChild(pageBtn);
+        box.appendChild(b);
     }
 }
 
@@ -474,8 +446,8 @@ async function loadHomeDynamicData() {
                 notices.forEach(n => {
                     noticeContainer.innerHTML += `
                         <div class="notice-card">
-                            <h4>${n.title || n.heading || ''}</h4>
-                            <p>${n.content || n.details || ''}</p>
+                            <h4>${esc(n.title || n.heading || '')}</h4>
+                            <p>${esc(n.content || n.details || '')}</p>
                         </div>`;
                 });
             }
@@ -497,7 +469,7 @@ async function loadHomeDynamicData() {
                     achievementContainer.innerHTML += `
                         <div class="carousel-item" style="text-align:center; min-width:220px;">
                             <img src="${mainImg}" data-fallback="${encodeURIComponent(JSON.stringify(imgUrls))}" alt="Achievement" style="width:100%; height:300px; object-fit:cover; border-radius:4px; margin-bottom:8px;" onerror="tryDriveFallback(this)">
-                            <p style="margin-top:8px; font-weight:bold; font-size:16px;">${titleText}</p>
+                            <p style="margin-top:8px; font-weight:bold; font-size:16px;">${esc(titleText)}</p>
                         </div>`;
                 });
             }
@@ -547,11 +519,11 @@ function renderGalleryContent() {
             <div class="gallery-card">
                 <img src="${mainImg}" alt="Gallery Image" data-fallback="${encodeURIComponent(JSON.stringify(imgUrls))}" onerror="tryDriveFallback(this)">
                 <div class="card-details">
-                    <h4>${photo.caption}</h4>
-                    <p><i class="fa-solid fa-user"></i> By: ${photo.userName}</p>
+                    <h4>${esc(photo.caption)}</h4>
+                    <p><i class="fa-solid fa-user"></i> By: ${esc(photo.userName)}</p>
                     <div class="gallery-actions">
-                        <small style="color: #999;"><i class="fa-solid fa-calendar-days"></i> ${photo.date}</small>
-                        <button class="like-btn" onclick="likePhoto('${photo.imageUrl}', this)">
+                        <small><i class="fa-solid fa-calendar-days"></i> ${esc(photo.date)}</small>
+                        <button class="like-btn" data-url="${esc(photo.imageUrl)}" onclick="likePhoto(this.dataset.url, this)">
                             ❤️ <span class="like-count">${photo.likes || 0}</span>
                         </button>
                     </div>
@@ -637,17 +609,17 @@ function renderPostSlice() {
         const card = document.createElement('div');
         card.className = 'post-card';
         card.innerHTML = `
-            <h3>${post.title || 'Untitled'}</h3>
-            <p>${post.content || ''}</p>
+            <h3>${esc(post.title || 'Untitled')}</h3>
+            <p>${esc(post.content || '')}</p>
             <div class="meta">
-                <span><i class="fa-solid fa-user"></i> ${post.userName || 'അജ്ഞാതം'}</span>
+                <span><i class="fa-solid fa-user"></i> ${esc(post.userName || 'അജ്ഞാതം')}</span>
                 <span><i class="fa-solid fa-heart"></i> ${post.likeCount || 0} ലൈക്ക്</span>
                 <span><i class="fa-solid fa-comments"></i> ${post.commentCount || 0} അഭിപ്രായങ്ങൾ</span>
-                <span><i class="fa-solid fa-calendar-days"></i> ${post.createdDate || ''}</span>
+                <span><i class="fa-solid fa-calendar-days"></i> ${esc(post.createdDate || '')}</span>
             </div>
             <div class="post-actions">
-                <button class="like-btn" data-post-id="${post.postId}">Like</button>
-                <button class="comment-btn" data-post-id="${post.postId}">Comments</button>
+                <button class="like-btn" data-post-id="${esc(post.postId)}"><i class="fa-regular fa-heart"></i> ലൈക്ക്</button>
+                <button class="like-btn comment-btn" data-post-id="${esc(post.postId)}"><i class="fa-regular fa-comment"></i> അഭിപ്രായങ്ങൾ</button>
             </div>
         `;
         list.appendChild(card);
@@ -702,17 +674,16 @@ function attachPostActions() {
             }
             try {
                 const result = await submitJsonpAction('addLike', { postId, userName });
-                saveLikedUser(postId, userName);
                 if (result && result.status === 'success') {
                     setPostStatus('ലൈക്ക് ചേർത്തു.', 'success');
+                    fetchPosts();
+                } else if (result && /already liked/i.test(result.message || '')) {
+                    setPostStatus('നിങ്ങൾ ഈ പോസ്റ്റ് നേരത്തെ ലൈക്ക് ചെയ്തിട്ടുണ്ട്.', 'error');
                 } else {
-                    setPostStatus(result && result.message ? result.message : 'ലൈക്ക് ലോക്കൽ ആയി സേവ് ചെയ്തു.', 'success');
+                    setPostStatus((result && result.message) || 'ലൈക്ക് ചെയ്യാൻ പറ്റിയില്ല.', 'error');
                 }
-                fetchPosts();
             } catch (err) {
-                saveLikedUser(postId, userName);
-                setPostStatus('ലൈക്ക് ലോക്കൽ ആയി സേവ് ചെയ്തു. ബാക്കെൻഡ് ലഭ്യമല്ല.', 'success');
-                fetchPosts();
+                setPostStatus('ലൈക്ക് ചെയ്യാൻ പറ്റിയില്ല. ഇന്റർനെറ്റ് പരിശോധിക്കുക.', 'error');
             }
         });
     });
@@ -798,7 +769,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try { loadHomeDynamicData(); } catch (e) { console.error(e); }
     
     // 📸 ഗാലറി റൺ ലോജിക്
-    //try { loadGallery(); } catch (e) { console.error(e); }
+    try { loadGallery(); } catch (e) { console.error(e); }
     
     // 📝 പോസ്റ്റ് റൺ ലോജിക്
     try { fetchPosts(); } catch (e) { console.error(e); }
@@ -887,6 +858,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 content: content
             };
             
+            const sb = postForm.querySelector('button[type="submit"]');
+            if (sb) sb.disabled = true;
             try {
                 const result = await submitPost(payload);
                 if (result.status === 'success') {
@@ -898,7 +871,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             } catch (err) {
                 console.error('submitPost error', err);
-                setPostStatus('സർവർയിലേക്ക് പോസ്റ്റ് അയക്കാൻ സാധിച്ചില്ല: ' + err.message, 'error');
+                setPostStatus('പോസ്റ്റ് അയക്കാൻ സാധിച്ചില്ല. ഇന്റർനെറ്റ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.', 'error');
+            } finally {
+                if (sb) sb.disabled = false;
             }
         });
     }
@@ -931,7 +906,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             }
                             window.deferredPWAInstall = null;
                         } else {
-                            alert('Install not supported. On iOS use Share → Add to Home Screen.');
+                            alert('ആൻഡ്രോയിഡ്: ബ്രൗസർ മെനുവിൽ നിന്ന് "Install app" തിരഞ്ഞെടുക്കുക.\nഐഫോൺ: Share ബട്ടൺ അമർത്തി "Add to Home Screen" തിരഞ്ഞെടുക്കുക.');
                         }
                     });
                     btn._pwaHandlerAdded = true;

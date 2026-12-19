@@ -1,283 +1,192 @@
 <!DOCTYPE html>
 <html lang="ml">
 <head>
-
-     <!-- Google tag (gtag.js) ഗൂഗിൾ അനലിറ്റിക്സ് (Google Analytics) നിങ്ങളുടെ വെബ്സൈറ്റുമായി ബന്ധിപ്പിക്കുന്നത്-->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-94LGFR5KLX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-94LGFR5KLX');
-</script>
-    
     <meta charset="UTF-8">
-    <title>നവയുഗ ക്ലബ് - അഡ്മിൻ പാനൽ</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08120e">
+    <meta name="robots" content="noindex, nofollow">
+    <title>അഡ്മിൻ പാനൽ - നവയുഗ ക്ലബ്</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        .admin-box { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); margin-bottom: 35px; }
-        .form-group { margin-bottom: 20px; }
-        input, textarea { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; }
-        .btn { background: #0f5132; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
-    </style>
+    <link rel="manifest" href="/manifest.json">
+    <script src="ui.js"></script>
 </head>
 <body>
-
+    <div id="header-placeholder"></div>
     <main class="container">
-        <div class="admin-box">
-            <h3><i class="fa-solid fa-bullhorn"></i> അറിയിപ്പുകൾ നൽകുക</h3>
-            <form id="noticeForm">
-                <input type="text" id="nTitle" placeholder="വിഷയം" required>
-                <textarea id="nContent" placeholder="വിശദാംശങ്ങൾ" required></textarea>
-                <button type="submit" class="btn">പബ്ലിഷ് ചെയ്യുക</button>
+        <div class="page-head"><h2>അഡ്മിൻ പാനൽ</h2><p>ക്ലബ്ബ് ഭാരവാഹികൾക്ക് മാത്രം</p></div>
+
+        <div class="card" id="gate" style="max-width:480px">
+            <h3><i class="fa-solid fa-lock"></i> അഡ്മിൻ കീ നൽകുക</h3>
+            <form id="gateForm" style="margin-top:14px">
+                <input type="password" id="adminKey" class="field" style="width:100%;margin-bottom:12px" placeholder="അഡ്മിൻ കീ" autocomplete="off" required>
+                <button type="submit" class="btn">തുറക്കുക</button>
             </form>
+            <div id="gateMsg" class="msg"></div>
         </div>
 
-        <div class="admin-box">
-            <h3><i class="fa-solid fa-trophy"></i> കുട്ടികളുടെ നേട്ടങ്ങൾ ചേർക്കുക</h3>
-            <form id="achievementForm">
-                <input type="text" id="achTitle" placeholder="കുട്ടിയുടെ പേരും നേട്ടവും" required>
-                <div class="form-group">
-                    <label>ചിത്രം അപ്‌ലോഡ് ചെയ്യുക:</label>
-                    <input type="file" id="achFile" accept="image/*" required>
+        <div id="panel" class="hidden">
+            <div class="admin-grid">
+                <div class="card">
+                    <h3><i class="fa-solid fa-bullhorn"></i> അറിയിപ്പ് നൽകുക</h3>
+                    <form id="noticeForm" class="admin-form">
+                        <input type="text" id="nTitle" class="field" placeholder="വിഷയം" required>
+                        <textarea id="nContent" class="field" placeholder="വിശദാംശങ്ങൾ" required></textarea>
+                        <button type="submit" class="btn">പബ്ലിഷ് ചെയ്യുക</button>
+                    </form>
                 </div>
-                <button type="submit" class="btn">നേട്ടം പബ്ലിഷ് ചെയ്യുക</button>
-            </form>
-        </div>
 
-        <div class="admin-box">
-            <h3><i class="fa-solid fa-book"></i> പുതിയ ബുക്ക് ചേർത്തു</h3>
-            <form id="addBookForm">
-                <input type="text" id="bookTitle" placeholder="പുസ്തകത്തിന്റെ പേര്" required>
-                <input type="text" id="bookAuthor" placeholder="രചയിതാവിന്റെ പേര്" required>
-                <textarea id="bookDescription" placeholder="വിവരണം (ഐച്ഛികം)"></textarea>
-                <select id="bookStatus">
-                    <option value="Available">Available</option>
-                    <option value="Not Available">Not Available</option>
-                </select>
-                <button type="submit" class="btn">പുസ്തകം ചേർക്കുക</button>
-            </form>
-        </div>
+                <div class="card">
+                    <h3><i class="fa-solid fa-trophy"></i> കുട്ടികളുടെ നേട്ടം ചേർക്കുക</h3>
+                    <form id="achievementForm" class="admin-form">
+                        <input type="text" id="achTitle" class="field" placeholder="കുട്ടിയുടെ പേരും നേട്ടവും" required>
+                        <label for="achFile">ചിത്രം</label>
+                        <input type="file" id="achFile" class="field" accept="image/*" required>
+                        <button type="submit" class="btn">നേട്ടം പബ്ലിഷ് ചെയ്യുക</button>
+                    </form>
+                </div>
 
-        <div class="admin-box">
-            <h3><i class="fa-solid fa-book"></i> ലൈബ്രറി സ്റ്റാറ്റസ് മാറ്റുക</h3>
-            <table id="bookTable" width="100%" border="1">
-                <thead>
-                    <tr>
-                        <th>ഇഡീ</th>
-                        <th>പുസ്തകം</th>
-                        <th>രചയിതാവ്</th>
-                        <th>സ്റ്റാറ്റസ്</th>
-                        <th>ആക്ഷൻ</th>
-                    </tr>
-                </thead>
-                <tbody id="bookList"></tbody>
-            </table>
-        </div>
+                <div class="card">
+                    <h3><i class="fa-solid fa-book"></i> പുതിയ പുസ്തകം ചേർക്കുക</h3>
+                    <form id="addBookForm" class="admin-form">
+                        <input type="text" id="bookTitle" class="field" placeholder="പുസ്തകത്തിന്റെ പേര്" required>
+                        <input type="text" id="bookAuthor" class="field" placeholder="രചയിതാവിന്റെ പേര്" required>
+                        <textarea id="bookDescription" class="field" placeholder="വിവരണം (ഐച്ഛികം)"></textarea>
+                        <select id="bookStatus" class="field"><option value="Available">Available</option><option value="Not Available">Not Available</option></select>
+                        <button type="submit" class="btn">പുസ്തകം ചേർക്കുക</button>
+                    </form>
+                </div>
 
-        <div class="admin-box">
-            <h3><i class="fa-solid fa-poll"></i> പുതിയ വോട്ടെടുപ്പ്</h3>
-            <form id="newVoteForm">
-                <input type="text" id="voteTopic" placeholder="ചോദ്യം" required>
-                <input type="text" id="opt1" placeholder="ഓപ്ഷൻ 1" required>
-                <input type="text" id="opt2" placeholder="ഓപ്ഷൻ 2" required>
-                <input type="text" id="opt3" placeholder="ഓപ്ഷൻ 3" required>
-                <button type="submit" class="btn">വോട്ട് പബ്ലിഷ് ചെയ്യുക</button>
-            </form>
+                <div class="card">
+                    <h3><i class="fa-solid fa-square-poll-vertical"></i> പുതിയ വോട്ടെടുപ്പ്</h3>
+                    <form id="newVoteForm" class="admin-form">
+                        <input type="text" id="voteTopic" class="field" placeholder="ചോദ്യം" required>
+                        <input type="text" id="opt1" class="field" placeholder="ഓപ്ഷൻ 1" required>
+                        <input type="text" id="opt2" class="field" placeholder="ഓപ്ഷൻ 2" required>
+                        <input type="text" id="opt3" class="field" placeholder="ഓപ്ഷൻ 3" required>
+                        <button type="submit" class="btn">വോട്ട് പബ്ലിഷ് ചെയ്യുക</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top:20px">
+                <div class="card-head"><h2>ലൈബ്രറി സ്റ്റാറ്റസ്</h2>
+                    <input type="text" id="bookFilter" class="field" placeholder="പുസ്തകം തിരയുക..."></div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>ഐഡി</th><th>പുസ്തകം</th><th>രചയിതാവ്</th><th>സ്റ്റാറ്റസ്</th><th></th></tr></thead>
+                        <tbody id="bookList"><tr><td colspan="5" class="empty">ലോഡ് ചെയ്യുന്നു...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </main>
 
+    <script src="app.js"></script>
     <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycby96lV6JOLU7vFekEkYTIp33OjiEJQW6am4crpEWyF1nZPCuoryKMv9-Fb7qliS7Ovmqg/exec";
+      var ADMIN_KEY = sessionStorage.getItem('adminKey') || '';
+      var allBooks = [];
+      function $(id) { return document.getElementById(id); }
 
-        async function postJson(payload) {
-            try {
-                const response = await fetch(API_URL, {
-                    method: 'POST',
-                    mode: 'cors',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
-                        'Accept': 'application/json'
-                    },
-                    body: new URLSearchParams(payload)
-                });
-                if (!response.ok) throw new Error('Network response was not ok: ' + response.status);
-                return await response.json();
-            } catch (error) {
-                console.error('Admin post error:', error);
-                return { status: 'error', message: error.message || 'Network error' };
-            }
-        }
+      function toast(msg, type) {
+        var t = document.createElement('div');
+        t.className = 'toast ' + (type || ''); t.textContent = msg; t.setAttribute('role', 'status');
+        document.body.appendChild(t);
+        setTimeout(function () { t.remove(); }, 3500);
+      }
+      function unlock() { $('gate').classList.add('hidden'); $('panel').classList.remove('hidden'); loadBooks(); }
+      function lock(msg) {
+        sessionStorage.removeItem('adminKey'); ADMIN_KEY = '';
+        $('panel').classList.add('hidden'); $('gate').classList.remove('hidden');
+        $('gateMsg').textContent = msg || ''; $('gateMsg').className = 'msg error';
+      }
+      $('gateForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        ADMIN_KEY = $('adminKey').value.trim();
+        if (!ADMIN_KEY) return;
+        sessionStorage.setItem('adminKey', ADMIN_KEY); $('adminKey').value = ''; unlock();
+      });
 
-        function showMessage(message) {
-            alert(message);
-        }
+      async function postJson(payload) {
+        try {
+          var res = await fetch(WEB_APP_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+            body: new URLSearchParams(Object.assign({ adminKey: ADMIN_KEY }, payload))
+          });
+          var out = await res.json();
+          if (out.message === 'UNAUTHORIZED') lock('അഡ്മിൻ കീ തെറ്റാണ്. വീണ്ടും നൽകുക.');
+          return out;
+        } catch (err) { return { status: 'error', message: err.message || 'നെറ്റ്‌വർക്ക് പിശക്' }; }
+      }
 
-        async function handleNoticeSubmit(e) {
-            e.preventDefault();
-            const btn = e.target.querySelector('button[type="submit"]');
-            const title = document.getElementById('nTitle').value.trim();
-            const content = document.getElementById('nContent').value.trim();
-            if (!title || !content) { showMessage('ദയവായി അറിയിപ്പ് തലക്കെട്ടും വിവരവും നൽകുക.'); return; }
-            btn.disabled = true;
-            btn.innerText = 'സമർപ്പിക്കുന്നു...';
-            const result = await postJson({ action: 'addNotice', title: title, content: content });
-            if (result.status === 'success') {
-                showMessage('അറിയിപ്പ് വിജയകരമായി ചേർത്തു.');
-                e.target.reset();
-            } else {
-                showMessage(result.message || 'അറിയിപ്പ് ചേർക്കുന്നതിൽ പിശക്.');
-            }
-            btn.disabled = false;
-            btn.innerText = 'പബ്ലിഷ് ചെയ്യുക';
-        }
-
-        async function handleAchievementSubmit(e) {
-            e.preventDefault();
-            const btn = e.target.querySelector('button[type="submit"]');
-            const title = document.getElementById('achTitle').value.trim();
-            const fileInput = document.getElementById('achFile').files[0];
-            if (!title || !fileInput) { showMessage('ദയവായി പേര്‍യും ചിത്രം നൽകുക.'); return; }
-            btn.disabled = true;
-            btn.innerText = 'അപ്‌ലോഡ് ചെയ്യുന്നു...';
-            const reader = new FileReader();
-            reader.onload = async () => {
-                const payload = {
-                    action: 'addAchievement',
-                    title: title,
-                    imageBytes: reader.result.split(',')[1],
-                    mimeType: fileInput.type,
-                    fileName: fileInput.name
-                };
-                const result = await postJson(payload);
-                if (result.status === 'success') {
-                    showMessage('നേട്ടം വിജയകരമായി ചേർത്തു.');
-                    e.target.reset();
-                } else {
-                    showMessage(result.message || 'നേട്ടം ചേർക്കുന്നതിൽ പിശക്.');
-                }
-                btn.disabled = false;
-                btn.innerText = 'നേട്ടം പബ്ലിഷ് ചെയ്യുക';
-            };
-            reader.onerror = () => {
-                showMessage('ചിത്രം വായിക്കുന്നതിൽ പിശക്. വീണ്ടും ശ്രമിക്കുക.');
-                btn.disabled = false;
-                btn.innerText = 'നേട്ടം പബ്ലിഷ് ചെയ്യുക';
-            };
-            reader.readAsDataURL(fileInput);
-        }
-
-        function buildBookId() {
-            return 'BK-' + Date.now();
-        }
-
-        async function loadBooks() {
-            try {
-                const response = await fetch(API_URL + '?action=getBooks');
-                if (!response.ok) throw new Error('Network response was not ok: ' + response.status);
-                const books = await response.json();
-                const tbody = document.getElementById('bookList');
-                tbody.innerHTML = '';
-                books.forEach(book => {
-                    const status = book.status || 'Available';
-                    const canUpdate = status.toLowerCase() !== 'available';
-                    tbody.insertAdjacentHTML('beforeend', `
-                        <tr>
-                            <td>${book.bookId || ''}</td>
-                            <td>${book.bookName || ''}</td>
-                            <td>${book.authorName || ''}</td>
-                            <td>${status}</td>
-                            <td>${canUpdate ? `<button type="button" onclick="updateStatus('${book.bookId}')">Available ആക്കുക</button>` : '<span>Ready</span>'}</td>
-                        </tr>
-                    `);
-                });
-            } catch (error) {
-                console.error('Error loading books:', error);
-                showMessage('ലൈബ്രറി ബുക്ക് പട്ടിക ലോഡ് ചെയ്യാൻ പറ്റിയില്ല. പേജ് റീഫ്രഷ് ചെയ്യുക.');
-            }
-        }
-
-        async function handleAddBookSubmit(e) {
-            e.preventDefault();
-            const btn = e.target.querySelector('button[type="submit"]');
-            const title = document.getElementById('bookTitle').value.trim();
-            const author = document.getElementById('bookAuthor').value.trim();
-            const description = document.getElementById('bookDescription').value.trim();
-            const status = document.getElementById('bookStatus').value;
-            if (!title || !author) { showMessage('പുസ്തകത്തിന്റെ പേര്‍യും രചയിതാവിന്റെ പേര്‍യും നൽകുക.'); return; }
-            btn.disabled = true;
-            btn.innerText = 'സേവ് ചെയ്യുന്നു...';
-            const result = await postJson({
-                action: 'addBook',
-                bookId: buildBookId(),
-                bookName: title,
-                authorName: author,
-                description: description,
-                status: status
-            });
-            if (result.status === 'success') {
-                showMessage('പുസ്തകം വിജയകരമായി ചേർത്തു.');
-                e.target.reset();
-                loadBooks();
-            } else {
-                showMessage(result.message || 'പുസ്തകം ചേർക്കുന്നതിൽ പിശക്.');
-            }
-            btn.disabled = false;
-            btn.innerText = 'പുസ്തകം ചേർക്കുക';
-        }
-
-        async function updateStatus(bookId) {
-            if (!confirm("ഈ ബുക്കിന്റെ സ്റ്റാറ്റസ് 'Available' ആക്കണോ?")) return;
-            try {
-                const response = await fetch(API_URL + '?action=updateBookStatus&bookId=' + encodeURIComponent(bookId), {
-                    method: 'GET',
-                    mode: 'cors',
-                    headers: { 'Accept': 'application/json' }
-                });
-                if (!response.ok) throw new Error('Network response was not ok: ' + response.status);
-                const result = await response.json();
-                if (result.status === 'success') {
-                    showMessage('സ്റ്റാറ്റസ് അപ്‌ഡേറ്റ് ചെയ്തു.');
-                    loadBooks();
-                } else {
-                    showMessage(result.message || 'സ്റ്റാറ്റസ് അപ്‌ഡേറ്റ് ചെയ്യുന്നതിൽ പിശക്.');
-                }
-            } catch (error) {
-                console.error('Update status error:', error);
-                showMessage('സ്റ്റാറ്റസ് അപ്‌ഡേറ്റ് ചെയ്യാൻ നെറ്റ്വർക്ക് പിശക്. ദയവായി വീണ്ടും ശ്രമിക്കുക.');
-            }
-        }
-
-        async function handleNewVoteSubmit(e) {
-            e.preventDefault();
-            const btn = e.target.querySelector('button[type="submit"]');
-            const topic = document.getElementById('voteTopic').value.trim();
-            const opt1 = document.getElementById('opt1').value.trim();
-            const opt2 = document.getElementById('opt2').value.trim();
-            const opt3 = document.getElementById('opt3').value.trim();
-            if (!topic || !opt1 || !opt2 || !opt3) { showMessage('വോട്ടെടുപ്പ് സജ്ജമാക്കാൻ എല്ലാ ഫീൽഡുകളും പൂരിപ്പിക്കുക.'); return; }
-            btn.disabled = true;
-            btn.innerText = 'സേവ് ചെയ്യുന്നു...';
-            const result = await postJson({ action: 'addNewVote', topic: topic, o1: opt1, o2: opt2, o3: opt3 });
-            if (result.status === 'success') {
-                showMessage('പുതിയ വോട്ടെടുപ്പ് സജ്ജീകരിച്ചു.');
-                e.target.reset();
-            } else {
-                showMessage(result.message || 'വോട്ടെടുപ്പ് സജ്ജീകരിക്കുന്നതിൽ പിശക്.');
-            }
-            btn.disabled = false;
-            btn.innerText = 'വോട്ട് പബ്ലിഷ് ചെയ്യുക';
-        }
-
-        document.addEventListener('DOMContentLoaded', function() {
-            document.getElementById('noticeForm').addEventListener('submit', handleNoticeSubmit);
-            document.getElementById('achievementForm').addEventListener('submit', handleAchievementSubmit);
-            document.getElementById('addBookForm').addEventListener('submit', handleAddBookSubmit);
-            document.getElementById('newVoteForm').addEventListener('submit', handleNewVoteSubmit);
-            loadBooks();
+      function readFile(file) {
+        return new Promise(function (resolve, reject) {
+          var r = new FileReader();
+          r.onload = function () { resolve({ b64: r.result.split(',')[1], type: file.type, name: file.name }); };
+          r.onerror = function () { reject(new Error('ചിത്രം വായിക്കാൻ പറ്റിയില്ല')); };
+          r.readAsDataURL(file);
         });
+      }
+
+      function bind(formId, build, okMsg, after, confirmMsg) {
+        $(formId).addEventListener('submit', async function (e) {
+          e.preventDefault();
+          if (confirmMsg && !confirm(confirmMsg)) return;
+          var btn = e.target.querySelector('button[type=submit]'), old = btn.textContent;
+          btn.disabled = true; btn.textContent = 'കാത്തിരിക്കൂ...';
+          try {
+            var out = await postJson(await build());
+            if (out.status === 'success') { toast(okMsg); e.target.reset(); if (after) after(); }
+            else if (out.message !== 'UNAUTHORIZED') toast(out.message || 'പിശക് സംഭവിച്ചു', 'error');
+          } catch (err) { toast(err.message || 'പിശക് സംഭവിച്ചു', 'error'); }
+          btn.disabled = false; btn.textContent = old;
+        });
+      }
+
+      bind('noticeForm', function () { return { action: 'addNotice', title: $('nTitle').value.trim(), content: $('nContent').value.trim() }; }, 'അറിയിപ്പ് ചേർത്തു.');
+      bind('achievementForm', function () {
+        return readFile($('achFile').files[0]).then(function (f) {
+          return { action: 'addAchievement', title: $('achTitle').value.trim(), imageBytes: f.b64, mimeType: f.type, fileName: f.name };
+        });
+      }, 'നേട്ടം ചേർത്തു.');
+      bind('addBookForm', function () {
+        return { action: 'addBook', bookId: 'BK-' + Date.now(), bookName: $('bookTitle').value.trim(), authorName: $('bookAuthor').value.trim(),
+                 description: $('bookDescription').value.trim(), status: $('bookStatus').value };
+      }, 'പുസ്തകം ചേർത്തു.', loadBooks);
+      bind('newVoteForm', function () {
+        return { action: 'addNewVote', topic: $('voteTopic').value.trim(), o1: $('opt1').value.trim(), o2: $('opt2').value.trim(), o3: $('opt3').value.trim() };
+      }, 'പുതിയ വോട്ടെടുപ്പ് തുടങ്ങി.', null, 'പുതിയ വോട്ടെടുപ്പ് തുടങ്ങിയാൽ നിലവിലുള്ള എല്ലാ വോട്ടുകളും മായും. തുടരണോ?');
+
+      function renderBooks() {
+        var q = $('bookFilter').value.trim().toLowerCase();
+        var rows = allBooks.filter(function (b) { return !q || ((b.bookName || '') + ' ' + (b.authorName || '')).toLowerCase().indexOf(q) > -1; });
+        if (!rows.length) { $('bookList').innerHTML = '<tr><td colspan="5" class="empty">പുസ്തകങ്ങൾ ഒന്നുമില്ല.</td></tr>'; return; }
+        $('bookList').innerHTML = rows.map(function (b) {
+          var avail = String(b.status || 'Available').toLowerCase() === 'available';
+          return '<tr><td>' + esc(b.bookId) + '</td><td>' + esc(b.bookName) + '</td><td>' + esc(b.authorName) + '</td>' +
+            '<td><span class="badge ' + (avail ? 'ok' : 'no') + '">' + (avail ? 'ലഭ്യമാണ്' : 'ബുക്ക്ഡ്') + '</span></td>' +
+            '<td>' + (avail ? '' : '<button type="button" class="small-btn" data-id="' + esc(b.bookId) + '">ലഭ്യമാക്കുക</button>') + '</td></tr>';
+        }).join('');
+      }
+      async function loadBooks() {
+        try { allBooks = await (await fetch(WEB_APP_URL + '?action=getBooks')).json(); renderBooks(); }
+        catch (e) { $('bookList').innerHTML = '<tr><td colspan="5" class="empty">പുസ്തക പട്ടിക ലോഡ് ചെയ്യാൻ പറ്റിയില്ല. പേജ് റിഫ്രഷ് ചെയ്യുക.</td></tr>'; }
+      }
+      $('bookFilter').addEventListener('input', renderBooks);
+      $('bookList').addEventListener('click', async function (e) {
+        var btn = e.target.closest('.small-btn');
+        if (!btn || !confirm("ഈ പുസ്തകം 'ലഭ്യമാണ്' ആക്കണോ?")) return;
+        btn.disabled = true;
+        var out = await postJson({ action: 'updateBookStatus', bookId: btn.dataset.id });
+        if (out.status === 'success') { toast('സ്റ്റാറ്റസ് മാറ്റി.'); loadBooks(); }
+        else { if (out.message !== 'UNAUTHORIZED') toast(out.message || 'മാറ്റാൻ പറ്റിയില്ല', 'error'); btn.disabled = false; }
+      });
+
+      if (ADMIN_KEY) unlock();
     </script>
 </body>
 </html>

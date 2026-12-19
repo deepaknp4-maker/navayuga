@@ -1,96 +1,41 @@
 <!DOCTYPE html>
 <html lang="ml">
 <head>
-
-     <!-- Google tag (gtag.js) ഗൂഗിൾ അനലിറ്റിക്സ് (Google Analytics) നിങ്ങളുടെ വെബ്സൈറ്റുമായി ബന്ധിപ്പിക്കുന്നത്-->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-94LGFR5KLX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-94LGFR5KLX');
-</script>
-    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08120e">
     <title>നവയുഗ ക്ലബ് - ലൈബ്രറി</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
     <link rel="manifest" href="/manifest.json">
+    <script src="ui.js"></script>
 </head>
 <body>
-
     <div id="header-placeholder"></div>
-
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
+    <main class="container">
+        <div class="page-head">
             <h2>നവയുഗ വായനശാല</h2>
-            <p style="background: #0f5132; color: white; padding: 6px 15px; border-radius: 20px; font-size: 14px;">
-                <i class="fa-solid fa-book"></i> തത്സമയ പുസ്തക വിവരങ്ങൾ
-            </p>
+            <span class="chip"><i class="fa-solid fa-book"></i> <span id="book-count">പുസ്തകങ്ങൾ</span></span>
         </div>
 
-        <!-- 🔍 ADDED: SEARCH, SORT & PAGINATION CONTROLS -->
-        <div class="filter-bar" style="display: flex; gap: 15px; margin-bottom: 25px; flex-wrap: wrap; background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid #dee2e6;">
-            <input type="text" id="book-search-input" placeholder=" തിരയുക..." style="flex: 1; min-width: 200px; padding: 8px 12px; border: 1px solid #ced4da; border-radius: 4px;">
-            
-            <select id="book-sort-select" style="padding: 8px 12px; border: 1px solid #ced4da; border-radius: 4px; background: white;">
+        <div class="filter-bar">
+            <input type="text" id="book-search-input" class="field" placeholder="പുസ്തകം / എഴുത്തുകാരൻ തിരയുക...">
+            <select id="book-sort-select" class="field">
                 <option value="newest">പുതിയത് - പഴയത്</option>
                 <option value="az">അക്ഷരമാലാക്രമം</option>
             </select>
+            <label class="check"><input type="checkbox" id="book-available-only"> ലഭ്യമായവ മാത്രം</label>
         </div>
 
         <div class="book-list" id="live-book-list">
-            <div style="text-align: center; padding: 40px; color: #666;">
-                <i class="fa-solid fa-spinner fa-spin" style="font-size: 30px; color: #198754; margin-bottom: 10px;"></i>
-                <p>പുസ്തകങ്ങൾ ശേഖരിക്കുന്നു. ദയവായി കാത്തിരിക്കൂ...</p>
-            </div>
+            <p class="empty"><i class="fa-solid fa-spinner fa-spin"></i> പുസ്തകങ്ങൾ ശേഖരിക്കുന്നു...</p>
         </div>
-
-        <!-- 🔢 ADDED: PAGINATION CONTAINER -->
-        <div id="library-pagination" style="display: flex; justify-content: center; gap: 8px; margin-top: 30px; flex-wrap: wrap;"></div>
-
+        <div id="library-pagination" class="pagination"></div>
     </main>
-
-    <footer>
-    <div class="footer-content">
-        <p>© 2026 നവയുഗ ക്ലബ്. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.</p>
-        <p>Designed and developed by <strong>Deepak NP</strong></p>
-        
-        <div class="social-links">
-            <a href="#"><i class="fa-brands fa-facebook"></i></a>
-            <a href="#"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#"><i class="fa-brands fa-youtube"></i></a>
-        </div>
-
-        <div class="app-downloads">
-            <p style="margin-top: 15px; font-size: 0.9em;">മൊബൈൽ ആപ്പ് ഡൗൺലോഡ് ചെയ്യൂ:</p>
-            <div class="store-links">
-                <a href="path/to/your-app.apk" class="app-btn" download>
-                    <i class="fa-brands fa-android"></i> Android
-                </a>
-                <a href="https://apps.apple.com/your-app-link" class="app-btn" target="_blank">
-                    <i class="fa-brands fa-apple"></i> iOS
-                </a>
-            </div>
-        </div>
-    </div>
-</footer>
-
+    <div id="footer-placeholder"></div>
     <script src="app.js"></script>
-<script>
-  window.addEventListener('load', () => {
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/service-worker.js')
-        .then((reg) => {
-          console.log('Service Worker registered successfully!', reg);
-        })
-        .catch((err) => {
-          console.log('Service Worker registration failed:', err);
-        });
-    }
-  });
-</script>
 </body>
 </html>

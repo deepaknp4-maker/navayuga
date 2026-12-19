@@ -3,400 +3,120 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>നവയുഗ ക്ലബ് - Comment</title>
+    <meta name="theme-color" content="#08120e">
+    
+    <title>പോസ്റ്റ് & അഭിപ്രായങ്ങൾ - നവയുഗ ക്ലബ്</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="manifest" href="/manifest.json">
-    <link rel="icon" href="icon.png" type="image/png">
-    <style>
-        .comment-header {
-            background: white;
-            border-radius: 10px;
-            padding: 22px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-            margin-bottom: 20px;
-        }
-        .comment-header h2 {
-            margin-bottom: 12px;
-            color: #0f5132;
-        }
-        .comment-header p {
-            color: #444;
-            line-height: 1.7;
-            margin-bottom: 10px;
-        }
-        .comment-summary {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            margin-top: 12px;
-        }
-        .summary-chip {
-            background: #e9f7ef;
-            color: #0f5132;
-            padding: 10px 14px;
-            border-radius: 999px;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .like-users-panel {
-            margin-top: 14px;
-            padding: 12px 14px;
-            background: #f8fbf9;
-            border: 1px solid #dcefe4;
-            border-radius: 10px;
-        }
-        .like-users-title {
-            font-weight: 700;
-            color: #0f5132;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .like-users-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .like-user-chip {
-            background: #ffffff;
-            border: 1px solid #d6e9dc;
-            color: #0f5132;
-            padding: 6px 10px;
-            border-radius: 999px;
-            font-size: 13px;
-            font-weight: 600;
-        }
-        .like-users-empty {
-            color: #6c757d;
-            font-size: 14px;
-        }
-        .comment-list {
-            display: grid;
-            gap: 14px;
-            margin-bottom: 20px;
-        }
-        .comment-card {
-            background: white;
-            border-radius: 10px;
-            padding: 16px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-        }
-        .comment-card p {
-            margin-bottom: 10px;
-            color: #333;
-            line-height: 1.7;
-        }
-        .comment-card .comment-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            color: #5b6770;
-            font-size: 13px;
-        }
-        .comment-form {
-            background: white;
-            border-radius: 10px;
-            padding: 22px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-        }
-        .comment-form textarea {
-            width: 100%;
-            min-height: 120px;
-            margin-bottom: 14px;
-            padding: 14px;
-            border: 1px solid #ccc;
-            border-radius: 10px;
-            font-size: 15px;
-            resize: vertical;
-        }
-    </style>
+    <script src="ui.js"></script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <main class="container">
-        <div class="comment-header" id="comment-header">
-            <h2>പോസ്റ്റ് & അഭിപ്രായങ്ങൾ</h2>
-            <p id="comment-post-content">പോസ്റ്റ് വിവരങ്ങൾ ഇവിടെ കാണിക്കും.</p>
+    <main class="container narrow">
+        <a href="post.html" class="back-link" style="text-align:left;margin:0 0 14px"><i class="fa-solid fa-arrow-left"></i> പോസ്റ്റുകളിലേക്ക്</a>
+
+        <div class="card" id="comment-header">
+            <h2 id="comment-post-title">പോസ്റ്റ്</h2>
+            <p id="comment-post-content" style="white-space:pre-wrap;margin-top:8px"></p>
+            <div class="meta" id="comment-post-meta"></div>
             <div class="comment-summary">
-                <div class="summary-chip"><i class="fa-solid fa-heart"></i> <span id="comment-like-count">0</span> Likes</div>
-                <div class="summary-chip"><i class="fa-solid fa-comments"></i> <span id="comment-count">0</span> Comments</div>
+                <span class="chip"><i class="fa-solid fa-heart"></i> <span id="comment-like-count">0</span> ലൈക്ക്</span>
+                <span class="chip"><i class="fa-solid fa-comments"></i> <span id="comment-count">0</span> അഭിപ്രായങ്ങൾ</span>
             </div>
-            <div id="comment-like-users" class="like-users-panel"></div>
+            <div id="comment-like-users"></div>
         </div>
 
-        <div class="comment-list" id="comment-list"></div>
+        <div id="comment-list"><p class="empty"><i class="fa-solid fa-spinner fa-spin"></i> അഭിപ്രായങ്ങൾ ലോഡ് ചെയ്യുന്നു...</p></div>
 
-        <div class="comment-form">
+        <div class="card comment-form">
             <h3>അഭിപ്രായം ചേർക്കൂ</h3>
-            <textarea id="new-comment" placeholder="ഇവിടെ നിങ്ങളുടെ അഭിപ്രായം എഴുതൂ..."></textarea>
-            <button class="btn" id="submit-comment">സമർപ്പിക്കുക</button>
-            <div id="comment-status" class="status-message"></div>
+            <div id="comment-status" class="status-message" role="status" style="margin-top:10px"></div>
+            <form id="comment-form">
+                <textarea id="new-comment" maxlength="500" placeholder="ഇവിടെ നിങ്ങളുടെ അഭിപ്രായം എഴുതൂ..." required></textarea>
+                <div class="counter"><span id="comment-chars">0</span>/500</div>
+                <button type="submit" class="btn" id="submit-comment" style="margin-top:10px">അഭിപ്രായം അയക്കുക</button>
+            </form>
+            <p class="login-note hidden" id="login-note"><i class="fa-solid fa-lock"></i> അഭിപ്രായം എഴുതാൻ <a href="auth.html">ലോഗിൻ</a> ചെയ്യുക.</p>
         </div>
     </main>
 
-    <footer>
-        <div class="footer-content">
-            <p>© 2026 നവയുഗ ക്ലബ്. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.</p>
-            <p>Designed and developed by <strong>Deepak NP</strong></p>
-        </div>
-    </footer>
-
+    <div id="footer-placeholder"></div>
     <script src="app.js"></script>
     <script>
-        function setCommentStatus(message, type) {
-            const box = document.getElementById('comment-status');
-            if (!box) return;
-            box.textContent = message;
-            box.className = 'status-message ' + (type === 'error' ? 'error' : 'success');
-            box.style.display = 'block';
-        }
+      var $ = function (id) { return document.getElementById(id); };
+      var postId = new URLSearchParams(location.search).get('postId') || '';
 
-        function clearCommentStatus() {
-            const box = document.getElementById('comment-status');
-            if (!box) return;
-            box.style.display = 'none';
-            box.textContent = '';
-        }
+      function say(msg, type) { var b = $('comment-status'); b.textContent = msg; b.className = 'status-message ' + type; b.style.display = 'block'; }
 
-        function getQueryParam(name) {
-            const params = new URLSearchParams(window.location.search);
-            return params.get(name) || '';
-        }
+      async function loadPost() {
+        try {
+          var posts = await (await fetch(WEB_APP_URL + '?action=getPosts')).json();
+          var p = posts.find(function (x) { return x.postId === postId; });
+          if (!p) { $('comment-post-title').textContent = 'പോസ്റ്റ് കണ്ടെത്താനായില്ല'; return null; }
+          $('comment-post-title').textContent = p.title || 'പോസ്റ്റ്';
+          $('comment-post-content').textContent = p.content || '';
+          $('comment-post-meta').innerHTML = '<span><i class="fa-solid fa-user"></i> ' + esc(p.userName || 'അജ്ഞാതം') + '</span><span><i class="fa-solid fa-calendar-days"></i> ' + esc(p.createdDate || '') + '</span>';
+          $('comment-like-count').textContent = p.likeCount || 0;
+          $('comment-count').textContent = p.commentCount || 0;
+          return p;
+        } catch (e) { $('comment-post-title').textContent = 'പോസ്റ്റ് ലോഡ് ചെയ്യാൻ പറ്റിയില്ല'; return null; }
+      }
 
-        function getSavedLikeUserNames(postId) {
-            if (!postId) return [];
-            try {
-                const keys = [`postLikes:${postId}`, `likedUsers:${postId}`, `postLikedUsers:${postId}`, `likes:${postId}`];
-                const collected = [];
+      // ലൈക്ക് ചെയ്തവരുടെ പേര് സെർവറിൽ നിന്ന് മാത്രം (ഈ ഫോണിലെ ഊഹക്കണക്ക് കാണിക്കില്ല). സെർവർ ഇത് നൽകുന്നില്ലെങ്കിൽ ഒന്നും കാണിക്കില്ല.
+      async function loadLikers() {
+        var box = $('comment-like-users');
+        try {
+          var names = await (await fetch(WEB_APP_URL + '?action=getPostLikes&postId=' + encodeURIComponent(postId))).json();
+          if (Array.isArray(names) && names.length && names.every(function (n) { return typeof n === 'string'; })) {
+            box.innerHTML = '<div class="like-users-title"><i class="fa-solid fa-users"></i> ലൈക്ക് ചെയ്തവർ</div><div class="like-users-list">' +
+              names.map(function (n) { return '<span class="like-user-chip">' + esc(n) + '</span>'; }).join('') + '</div>';
+          }
+        } catch (e) { /* പേരുകൾ ലഭ്യമല്ല */ }
+      }
 
-                keys.forEach(key => {
-                    const saved = localStorage.getItem(key);
-                    if (!saved) return;
-                    try {
-                        const parsed = JSON.parse(saved);
-                        if (Array.isArray(parsed)) {
-                            parsed.filter(Boolean).forEach(name => collected.push(name));
-                        }
-                    } catch (err) {
-                        // ignore invalid stored values
-                    }
-                });
+      async function loadComments() {
+        var list = $('comment-list');
+        try {
+          var items = await (await fetch(WEB_APP_URL + '?action=getPostComments&postId=' + encodeURIComponent(postId))).json();
+          if (!items || !items.length) { list.innerHTML = '<p class="empty">ഇതുവരെ അഭിപ്രായങ്ങൾ ഇല്ല. ആദ്യത്തേത് നിങ്ങളാകട്ടെ!</p>'; return 0; }
+          list.innerHTML = items.map(function (c) {
+            return '<div class="comment-card"><p>' + esc(c.comment || '') + '</p><div class="comment-meta"><span><i class="fa-solid fa-user"></i> ' +
+              esc(c.userName || 'അജ്ഞാതം') + '</span><span><i class="fa-solid fa-calendar-days"></i> ' + esc(c.date || '') + '</span></div></div>';
+          }).join('');
+          return items.length;
+        } catch (e) { list.innerHTML = '<p class="empty">അഭിപ്രായങ്ങൾ ലോഡ് ചെയ്യാൻ പറ്റിയില്ല.</p>'; return 0; }
+      }
 
-                const mapData = localStorage.getItem('postLikesMap');
-                if (mapData) {
-                    const parsedMap = JSON.parse(mapData);
-                    if (parsedMap && parsedMap[postId] && Array.isArray(parsedMap[postId])) {
-                        parsedMap[postId].filter(Boolean).forEach(name => collected.push(name));
-                    }
-                }
+      $('new-comment').addEventListener('input', function (e) { $('comment-chars').textContent = e.target.value.length; });
 
-                return [...new Set(collected.filter(Boolean))];
-            } catch (err) {
-                console.error('getSavedLikeUserNames', err);
-                return [];
-            }
-        }
+      $('comment-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var user = localStorage.getItem('loggedInUser'), text = $('new-comment').value.trim();
+        if (!user) return say('ദയവായി ആദ്യം ലോഗിൻ ചെയ്യുക.', 'error');
+        if (!text) return say('ദയവായി ഒരു അഭിപ്രായം എഴുതുക.', 'error');
+        var btn = $('submit-comment'); btn.disabled = true;
+        try {
+          var r = await submitJsonpAction('addComment', { commentId: 'CMT-' + Date.now(), postId: postId, userName: user, comment: text });
+          if (r.status === 'success') {
+            $('new-comment').value = ''; $('comment-chars').textContent = '0';
+            say('അഭിപ്രായം ചേർത്തു.', 'success');
+            $('comment-count').textContent = await loadComments();
+          } else say(r.message || 'അഭിപ്രായം ചേർക്കാൻ പറ്റിയില്ല.', 'error');
+        } catch (err) { say('അയക്കാൻ പറ്റിയില്ല. ഇന്റർനെറ്റ് പരിശോധിക്കുക.', 'error'); }
+        btn.disabled = false;
+      });
 
-        function getFallbackLikeUserNames(post) {
-            const names = [];
-            const loggedUser = localStorage.getItem('loggedInUser');
-            if (loggedUser) names.push(loggedUser);
-            const posterName = post && (post.userName || post.author || post.postedBy || post.posterName);
-            if (posterName) names.push(posterName);
-            return [...new Set(names.filter(Boolean))];
-        }
-
-        function getLikeUserNames(post) {
-            const postId = (post && post.postId) || getQueryParam('postId');
-            const candidates = [
-                post && post.likedUsers,
-                post && post.likeUsers,
-                post && post.likedBy,
-                post && post.likeUserNames,
-                post && post.userNamesLiked,
-                post && post.likeUserList,
-                post && post.likes,
-                getSavedLikeUserNames(postId)
-            ];
-
-            const names = [];
-            candidates.forEach(value => {
-                if (!value) return;
-                if (Array.isArray(value)) {
-                    value.forEach(item => {
-                        if (typeof item === 'string' && item.trim()) {
-                            names.push(item.trim());
-                        } else if (item && typeof item === 'object') {
-                            const candidateName = item.userName || item.name || item.username || item.displayName || '';
-                            if (candidateName) names.push(candidateName);
-                        }
-                    });
-                } else if (typeof value === 'string') {
-                    value.split(/[,;|\n]+/).forEach(part => {
-                        const trimmed = part.trim();
-                        if (trimmed) names.push(trimmed);
-                    });
-                } else if (value && typeof value === 'object') {
-                    const candidateName = value.userName || value.name || value.username || value.displayName || '';
-                    if (candidateName) names.push(candidateName);
-                }
-            });
-
-            const uniqueNames = [...new Set(names)];
-            if (uniqueNames.length === 0 && ((post && post.likeCount) || 0) > 0) {
-                return getFallbackLikeUserNames(post);
-            }
-            return uniqueNames;
-        }
-
-        function renderLikeUsers(post) {
-            const box = document.getElementById('comment-like-users');
-            if (!box) return;
-
-            const names = getLikeUserNames(post);
-            if (names.length > 0) {
-                box.innerHTML = `
-                    <div class="like-users-title"><i class="fa-solid fa-users"></i> ലൈക്ക് ചെയ്തവർ</div>
-                    <div class="like-users-list">
-                        ${names.map(name => `<span class="like-user-chip">${name}</span>`).join('')}
-                    </div>
-                `;
-            } else if ((post && post.likeCount) || 0) {
-                box.innerHTML = '<div class="like-users-empty">ലൈക്ക് ചെയ്തവരുടെ പേരുകൾ ഇതുവരെ ലഭിച്ചിട്ടില്ല.</div>';
-            } else {
-                box.innerHTML = '<div class="like-users-empty">ഇതുവരെ ആരും ലൈക്ക് ചെയ്തിട്ടില്ല.</div>';
-            }
-        }
-
-        async function fetchPostDetails(postId) {
-            try {
-                const res = await fetch(`${WEB_APP_URL}?action=getPosts`);
-                const posts = await res.json();
-                const found = posts.find(p => p.postId === postId);
-                if (found) return found;
-            } catch (err) {
-                console.error('fetchPostDetails', err);
-            }
-
-            const savedLikeNames = getSavedLikeUserNames(postId);
-            return savedLikeNames.length > 0
-                ? { postId, content: '', likeCount: savedLikeNames.length, commentCount: 0 }
-                : null;
-        }
-
-        async function loadComments(postId) {
-            const list = document.getElementById('comment-list');
-            if (!list) return;
-            list.innerHTML = '<p>അഭിപ്രായങ്ങൾ ലോഡ് ചെയ്യുന്നു...</p>';
-            try {
-                const res = await fetch(`${WEB_APP_URL}?action=getPostComments&postId=${encodeURIComponent(postId)}`);
-                const comments = await res.json();
-                if (!comments || comments.length === 0) {
-                    list.innerHTML = '<p>ഇവിടെ ഇപ്പോൾ അഭിപ്രായങ്ങൾ ഇല്ല.</p>';
-                    return;
-                }
-                list.innerHTML = '';
-                comments.forEach(comment => {
-                    const card = document.createElement('div');
-                    card.className = 'comment-card';
-                    card.innerHTML = `
-                        <p>${comment.comment || ''}</p>
-                        <div class="comment-meta">
-                            <span><i class="fa-solid fa-user"></i> ${comment.userName || 'അജ്ഞാതം'}</span>
-                            <span><i class="fa-solid fa-calendar-days"></i> ${comment.date || ''}</span>
-                        </div>
-                    `;
-                    list.appendChild(card);
-                });
-            } catch (err) {
-                console.error('loadComments error', err);
-                list.innerHTML = '<p style="color:red;">അഭിപ്രായങ്ങൾ ലോഡ് ചെയ്യാൻ പരാജയം.</p>';
-            }
-        }
-
-        function submitJsonpAction(action, params) {
-            return new Promise((resolve, reject) => {
-                const callbackName = 'jsonpCallback_' + Math.random().toString(36).substring(2, 10);
-                window[callbackName] = function(result) {
-                    delete window[callbackName];
-                    resolve(result || { status: 'error', message: 'Invalid response' });
-                };
-                const script = document.createElement('script');
-                const query = new URLSearchParams(Object.assign({ action, callback: callbackName }, params));
-                query.append('t', Date.now());
-                script.src = `${WEB_APP_URL}?${query.toString()}`;
-                script.onload = function() { document.body.removeChild(script); };
-                script.onerror = function() {
-                    delete window[callbackName];
-                    reject(new Error('JSONP request failed'));
-                };
-                document.body.appendChild(script);
-            });
-        }
-
-        document.addEventListener('DOMContentLoaded', async () => {
-            try {
-                loadGlobalMenu();
-            } catch (err) { console.error(err); }
-
-            const postId = getQueryParam('postId');
-            if (!postId) {
-                setCommentStatus('Post ID not found.', 'error');
-                return;
-            }
-
-            const post = await fetchPostDetails(postId);
-            if (!post) {
-                setCommentStatus('Post not found.', 'error');
-                return;
-            }
-
-            document.getElementById('comment-post-content').textContent = post.content || 'Post content not available.';
-            document.getElementById('comment-like-count').textContent = post.likeCount || 0;
-            document.getElementById('comment-count').textContent = post.commentCount || 0;
-            renderLikeUsers(post);
-
-            await loadComments(postId);
-
-            const submitBtn = document.getElementById('submit-comment');
-            submitBtn.addEventListener('click', async () => {
-                clearCommentStatus();
-                const text = document.getElementById('new-comment').value.trim();
-                const userName = localStorage.getItem('loggedInUser');
-                if (!userName) {
-                    setCommentStatus('ദയവായി ആദ്യം ലോഗിൻ ചെയ്യുക.', 'error');
-                    return;
-                }
-                if (!text) {
-                    setCommentStatus('ദയവായി ഒരു അഭിപ്രായം എഴുതുക.', 'error');
-                    return;
-                }
-                try {
-                    const result = await submitJsonpAction('addComment', {
-                        commentId: 'CMT-' + Date.now(),
-                        postId: postId,
-                        userName: userName,
-                        comment: text
-                    });
-                    if (result.status === 'success') {
-                        document.getElementById('new-comment').value = '';
-                        setCommentStatus('അഭിപ്രായം ചേർത്തു.', 'success');
-                        await loadComments(postId);
-                        const currentCount = parseInt(document.getElementById('comment-count').textContent || '0', 10);
-                        document.getElementById('comment-count').textContent = currentCount + 1;
-                    } else {
-                        setCommentStatus(result.message || 'Comment failed.', 'error');
-                    }
-                } catch (err) {
-                    console.error(err);
-                    setCommentStatus('അഭിപ്രായം അയക്കാനായില്ല: ' + err.message, 'error');
-                }
-            });
-        });
+      (async function () {
+        if (!localStorage.getItem('loggedInUser')) { $('comment-form').classList.add('hidden'); $('login-note').classList.remove('hidden'); }
+        if (!postId) { $('comment-post-title').textContent = 'പോസ്റ്റ് തിരഞ്ഞെടുത്തിട്ടില്ല'; $('comment-list').innerHTML = ''; return; }
+        var p = await loadPost();
+        if (!p) { $('comment-list').innerHTML = ''; return; }
+        loadLikers(); loadComments();
+      })();
     </script>
 </body>
 </html>
